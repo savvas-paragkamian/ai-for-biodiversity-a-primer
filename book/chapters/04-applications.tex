@@ -83,7 +83,14 @@ sensing now produce more data than people can interpret by hand
 deer, elephants and carnivores among them, often exceed 90 per cent accuracy
 \parencite{mishra2026notready}. They still generalise poorly across regions,
 between day and night, and between sensors. Species with few training images
-risk sharp drops in accuracy \parencite{tuia2022perspectives}. This book does
+risk sharp drops in accuracy \parencite{tuia2022perspectives}. A
+general-purpose model shows the same pattern. Given 10,000 research-grade
+iNaturalist photographs of Colombian vertebrates, GPT-5.2 named species with
+few photographs online far less often: at the tenth percentile of data
+availability, predicted accuracy was 6--12\% for most groups
+\parencite{paez2026conservationai}. The author asks for tools that must
+abstain, filter by geography and pass rare or recently described species to
+an expert. This book does
 not cover image and sound models further. \textcite{tuia2022perspectives} review
 them for wildlife conservation, and \textcite{pichler2023review} review machine
 learning for ecologists more broadly.
@@ -173,13 +180,20 @@ open model was less reproducible still (\Cref{ch:localfirst}).
 
 \textbf{Microbiomes.} \textcite{yu2026microbiomes} describe the shift from
 describing microbial communities to predicting them, and name the obstacles:
-interpretability, generalising across studies, and causal inference. I leave
+interpretability, generalising across studies, and causal inference.
+\textcite{wang2026microbiologyai} review the methods, from taxonomic profiling
+to clinical microbiology. They note that most clinical studies still use
+traditional models such as random forests, which need fewer samples and are
+easier to interpret. I leave
 out AI that works on sequences and sequence databases, such as taxonomic
 assignment of reads, genome quality estimation and functional annotation. Most
 of those tools are classifiers trained for one task rather than language
 models, and they deserve their own treatment. One recent example, Taxonova,
 assigns species to sequenced ribosomal RNA marker genes and falls back to the
-genus when its confidence is low \parencite{kakabra2026taxonova}. Its authors
+genus when its confidence is low \parencite{kakabra2026taxonova}. Another,
+ANNA16, estimates how many copies of the 16S rRNA gene a cell carries from
+the gene's sequence alone, a number needed to turn read counts into
+proportions of cells \parencite{miao2024anna16}. Its authors
 expect its species names to hold best for samples from the human body. In
 soil, sludge and natural waters many species are absent from the reference
 database (\Cref{ch:testing}).
@@ -387,13 +401,14 @@ anomaly, which is where discovery starts, but one run is not a method
 (\Cref{ch:reproducibility}).
 
 Agents have also begun to work at the bench. \textcite{zou2026wetlab}
-describes AutoDNA, reported by Wu and colleagues, in which agents built on
+describes AutoDNA, reported by \textcite{wu2026autodna}, in which agents built on
 language models plan molecular-biology experiments and run more than twenty
 kinds of instrument, from liquid handlers to a sequencer. One experiment,
 storing a message in DNA, took 11,382 instrument operations over 200 hours. In
 a test for viral DNA the agents capped the reaction tubes without being asked,
 a detail that written protocols often leave out. People still chose the tasks,
-configured the platform, prepared reagents and cleared waste. Of 14 hardware
+configured the platform, prepared reagents and cleared waste; the paper
+itself describes human intervention as limited to hardware maintenance. Of 14 hardware
 errors, eight were recovered automatically and six needed a person, and the
 experiments that can be fully automated are still mainly standard assays.
 
@@ -412,7 +427,8 @@ Two efforts are aimed at biodiversity data directly. In iChatBio
 \parencite{elliott2025ichatbio} a general chat agent splits a request into parts
 and hands each to an expert agent for one source: iDigBio, GBIF, iNaturalist,
 BHL, OBIS or the Atlas of Living Australia. Answers can be traced back to the
-records they came from. The EU's EOSC AIssistant project
+records they came from. Its developers have since published a conference
+paper on the system \parencite{elliott2026ichatbioescience}. The EU's EOSC AIssistant project
 \parencite{eosc2026aissistant} started in September 2026, with biodiversity as
 one of three test domains and Naturalis among the partners. Its coordinator,
 TIB, has shown the design in a prototype

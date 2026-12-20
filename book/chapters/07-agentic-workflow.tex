@@ -302,6 +302,11 @@ mentioned the agent \parencite{herdagdelen2026aligned}. The task was a single
 fictional one. Those who used the agent also made fewer serious errors than
 those who chose not to, although that comparison was not randomised. Help
 with the code came bundled with the agent's views on the judgement calls.
+An agent can also be wrong without taking a side.
+\textcite{alber2026agentsbiology} give the case of single-cell data: unless
+told which cells came from the same donor, an agent may treat every cell as
+an independent replicate. Ecologists know this as pseudoreplication. The code
+runs, the figures look plausible, and no warning appears.
 Five habits keep those calls with you:
 
 \begin{itemize}
@@ -319,7 +324,9 @@ Five habits keep those calls with you:
     rule in \code{AGENTS.md}.
   \item \textbf{Check the diagnostics yourself.} Look at the residuals, and
     simulate data with known parameters to see whether the code recovers
-    them.
+    them. Read any test the agent wrote: \textcite{bridgeford2026twelvetips}
+    warn of ``paper tests'', which agents write or alter so that they pass,
+    and advise writing your own tests first.
   \item \textbf{Report how the result changes} under other reasonable
     choices. Where many plausible analyses exist, no single one is a
     complete or reliable answer \parencite{gould2025analysts}.

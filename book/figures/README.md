@@ -1,6 +1,6 @@
 # Figures
 
-Forty-five diagrams, two or three per chapter (four in Chapter 5), drawn in TikZ and built into
+Forty-six diagrams, two or three per chapter (four in Chapters 5 and 12), drawn in TikZ and built into
 three formats from one source. They are meant to be reused in the workshop
 slides as well as in the book.
 
@@ -102,6 +102,7 @@ small capitals for panel titles, no decoration.
 | ch12-where-data-goes | 12 | fig:datagoes | Which ways of using a model send the data out of the institution |
 | ch12-architecture | 12 | fig:architecture | Interface, proxy, routing, runtime, retrieval and archive |
 | ch12-kybele | 12 | fig:kybele | KYBELE's clients, orchestrator, literature service and model, as designed |
+| ch12-kybele-flow | 12 | fig:kybeleflow | KYBELE as built in December 2026: interface, SIB's question-answering service, chat model, trait pipeline, catalogue and evaluation |
 | ch13-memory-bandwidth | 13 | fig:memory | Every weight is read once per token; the model must fit first |
 | ch13-unified-memory | 13 | fig:unified | A separate graphics card against a shared memory pool |
 | ch13-size-guide | 13 | fig:sizes | Model sizes on a logarithmic scale and the tasks each range serves |

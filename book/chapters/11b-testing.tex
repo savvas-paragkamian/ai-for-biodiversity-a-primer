@@ -92,7 +92,13 @@ study-retrieval workflows, drawing on their different successes and failures
     transformation used. For traits, show each class's results and balanced
     accuracy, so common classes cannot conceal failure on rare ones. For names,
     report results by taxonomic rank as well as overall, since accuracy at
-    genus level can hide failure at species level.
+    genus level can hide failure at species level. Score a constant answer
+    too: in the evaluation of KYBELE, a project of mine, ``fungi'' for every
+    springtail scored 63 per cent on trophic guild
+    \parencite{ninidakis2026d103} (\Cref{ch:localfirst}). Large models
+    meet the same test: in predicting how cells respond to perturbation,
+    many biological foundation models fail to beat the mean response of the
+    cell population \parencite{wang2026cellgemma}.
     Count malformed outputs, failures and unanswered cases across the full test
     set, even when calculating accuracy only on valid answers.
   \item \textbf{Test uncertainty and unfamiliar cases.} Include absent fields,

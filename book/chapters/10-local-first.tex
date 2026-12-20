@@ -159,6 +159,9 @@ explicit:
     under embargo or a restrictive agreement. GBIF's guidance asks those given
     restricted locality records to keep them confidential
     \parencite{chapman2020sensitive}; a hosted model is a third party.
+    Clinical research has the same constraint: OpenScientist, an open-source
+    agent for biomedical data analysis, can run air-gapped on open models
+    \parencite{roberts2026openscientist}.
   \item \textbf{Local by default:} bulk processing, extraction and
     classification over large collections.
   \item \textbf{Hosted is fine:} public data, published literature, general
@@ -228,15 +231,16 @@ archive.}
 \label{fig:architecture}
 \end{figure}
 
-\section{KYBELE: a design}
+\section{KYBELE: from design to service}
 
-KYBELE is a project I work on, so this section describes my own design, not
-an independently tested system. It is meant to be a literature assistant for
+KYBELE is a project I work on, so this section describes my own design and
+cites my own project's reports, not an independent evaluation. It is a
+literature assistant for
 Collembola (springtails), built on the SIB Literature Services (SIBiLS).
 SIBiLS also reuses the taxonomic treatments that Plazi extracts from the
-literature \parencite{agosti2022treatments}. At the time of writing, KYBELE's
-serving layer runs, its orchestrator is designed but not built, and none of
-the tests listed below has been run. The design adds two layers
+literature \parencite{agosti2022treatments}. I give the design first, as it
+stood before the service existed, and then what was built and measured by
+December 2026. The design adds two layers
 to the architecture above (\Cref{fig:kybele}): an \term{orchestrator} between interface and model
 that holds all the domain rules, and a reverse proxy (Caddy) handling encryption
 and rate limits. A public website, Open WebUI for users signing in through
@@ -269,8 +273,7 @@ specialised part.}
 \label{fig:kybele}
 \end{figure}
 
-Because KYBELE has not been evaluated, the evidence for this design comes from
-two systems that have been. React-to-Me \parencite{mohammadi2025reacttome}
+Two systems tested by others support this design. React-to-Me \parencite{mohammadi2025reacttome}
 tested a similar design on the expert-curated Reactome pathway database. It combines keyword and vector search
 and confines answers to Reactome, with links to each entry. When Reactome has
 no answer, it uses trusted outside sources instead of guesses. Combined search beat
@@ -287,10 +290,41 @@ that named the answer, and the models still could not tell a category from an
 answer. That is the case for writing such a rule in code where it can be, as
 the second rule is.
 
-\subsection{Testing it, as planned}
+\subsection{What was built}
 
-For KYBELE, testing is planned as a suite to be rerun after every change of
-prompt, model or retrieval. None of it has been run yet:
+The service runs at \url{https://kybele-ai.eu}; its milestone report
+records a check of the public site and its backend on 17 December 2026
+\parencite{ninidakis2026m104}. It was built without the single orchestrator of
+the design, and the rules sit in separate parts (\Cref{fig:kybeleflow}).
+SIB's question-answering service searches MEDLINE, PubMed Central and Plazi
+treatments, and reranks what it finds. One of two readers then answers:
+BioBERT, which extracts a span of text, or a generative Qwen model
+\parencite{ruch2026d102,ninidakis2026m104}. The browser interface shows the
+passages, identifiers and scores behind each answer. A chat assistant, helped
+by a small model served locally through vLLM, can pack the names it finds
+into a draft Darwin Core Archive, which the user must check against the
+sources. A trait pipeline asks the same service about each of 330 species. It
+searches by exact species name and keeps a value only when the evidence is
+explicit and about that species; weaker evidence goes to a separate column
+with the reason \parencite{ninidakis2026d103}. The result is a catalogue of
+trophic guild, body size and habitat, deposited on Zenodo
+\parencite{ninidakis2026m105}.
+
+\begin{figure}[htbp]
+\centering
+\fig{ch12-kybele-flow}
+\caption{KYBELE as built in December 2026, drawn from the project's reports.
+A question goes to SIB's question-answering service, which searches, reranks
+and reads. The chat assistant and the trait pipeline ask the same service, and
+the evaluation feeds actions back to both. The draft archive is marked because
+it must be checked.}
+\label{fig:kybeleflow}
+\end{figure}
+
+\subsection{Testing it}
+
+The design planned a suite to be rerun after every change of
+prompt, model or retrieval:
 
 \begin{itemize}
   \item a gold set of expert Collembola questions with expected sources --- did
@@ -302,6 +336,41 @@ prompt, model or retrieval. None of it has been run yet:
   \item a comparison with the previous version, so that replacing Qwen3-4B with
     another model is accepted only if the gold-set results hold.
 \end{itemize}
+
+The project's evaluation covers the first item and adds two that the plan
+lacked \parencite{ninidakis2026d103}. Its gold set has 126 questions on body
+size, habitat and diet, each from a different Plazi treatment, 102 more on
+diet, and 60 whose correct answer is that the trait is not documented. End to
+end, in its default generative mode, the service answered 45\% of the
+treatment questions correctly and gave a wrong value for 11\%; the rest said
+that the trait was not stated. Given the right treatment, the extractive
+reader found the body length in 83\% of cases, against 53\% with the
+service's own search. I draw three lessons that apply beyond springtails.
+
+\begin{itemize}
+  \item \textbf{Write the baseline.} Most springtails eat fungi, so the
+    constant answer ``fungi'' scored 63\% on trophic guild. Guild accuracy
+    alone flattered the system, and the report gives the food named beside it.
+  \item \textbf{Ask what has no answer.} With its own search the generative
+    reader gave a body size for 14 of 30 species that have none documented,
+    usually a measurement of another species. The trait pipeline gave no
+    value for any of the 60 such questions, at a cost in recall.
+  \item \textbf{Find the stage that failed.} Search, the choice of which
+    answer to keep, and the rules that turn text into a value each lost
+    correct answers. A better model alone would not have recovered them.
+\end{itemize}
+
+Curators at the University of Naples Federico II also checked the pipeline's
+earlier values against the cited sources. Most of the wrong values they found
+came from the right document, but from the wrong sentence, the wrong species
+or the wrong kind of evidence, such as the material a specimen was collected
+from, read as its diet.
+After the report's actions, the pipeline stores a correct value for 55 of 60
+body sizes, 51 of 55 habitats and 57 of 81 species diets on the same
+benchmarks. It still stores none for the 60 undocumented traits
+\parencite{ninidakis2026m105}. These are the builders' own figures, and the
+deliverable I cite is a draft that has not been reviewed. The pushback test
+and the token cost do not appear in the reports.
 
 The grounding check and the citation audit need testing themselves. If a
 second model does the judging, I would first compare its verdicts with an
@@ -323,11 +392,13 @@ resulting 130{,}000 examples. The 8B model beat GPT-4o by 6.1 per cent on correc
 synthesis, and everything is public. Retrieval still sometimes misses the most
 relevant papers, and the 8B model still makes factual errors.
 
-KYBELE plans to adapt its model with \term{LoRA}, low-rank adaptation, which
-trains a small set of added weights rather than the whole model
-\parencite{hu2021lora}. The same recipe fits: once built, the pipeline would
-produce grounded answers to train on, and the test suite would show whether
-the tuned model is better.
+KYBELE's design included adapting its model with \term{LoRA}, low-rank
+adaptation, which trains a small set of added weights rather than the whole
+model \parencite{hu2021lora}. That step was not taken. SIB considered
+fine-tuning the generative model and did not make it a priority
+\parencite{ruch2026d102}, and the gains reported above came from search,
+answer selection and extraction rules. The recipe still fits: the
+benchmarks would show whether a tuned model is better.
 
 \begin{keypoint}
 Put domain expertise into data, code and tests --- vocabulary, scope filter,

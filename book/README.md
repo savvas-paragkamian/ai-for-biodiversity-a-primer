@@ -31,13 +31,15 @@ views.
 
 **Running example.** KYBELE, a literature assistant for Collembola built on the
 SIB Literature Services, is the worked example of biodiversity literature and
-knowledge retrieval (Chapter 12, "KYBELE: a design"). It is being expanded; at
-the time of writing its serving layer runs, its orchestrator is designed but
-not built, and its tests are planned, not run.
+knowledge retrieval (Chapter 12, "KYBELE: from design to service"). Since
+20 December 2026 the section gives the design, the service as built
+(`fig:kybeleflow`) and the project's own evaluation, from two deliverables and
+two milestone reports copied into `../../literature/kybele/`. They are the
+author's own project's drafts, and the text says so.
 
 ## Contents
 
-About 46,800 words, 165 pages (14 November 2026).
+About 48,000 words, 172 pages (20 December 2026).
 
 | Part | Chapters |
 |---|---|
@@ -85,8 +87,8 @@ instead, change `\DeclareGraphicsExtensions{.png}` in `preamble.tex` to
 ```
 main.tex          parts and chapter includes
 preamble.tex      packages, formatting, biblatex setup
-references.bib    299 entries, grouped by theme
-figures/          45 diagrams: style.tex, tikz/ sources, pdf/ png/ svg/ outputs,
+references.bib    318 entries, grouped by theme
+figures/          46 diagrams: style.tex, tikz/ sources, pdf/ png/ svg/ outputs,
                   README.md with the style rules and an index
 chapters/
   00-preface
@@ -104,11 +106,11 @@ chapters/
 Assembled from the `.bib`, `.ris` and `.bibtex` files in `../../literature/`,
 plus entries taken from the PDFs there.
 
-Verified on 14 November 2026: all 152 DOIs resolve through Crossref (or
-DataCite) and all 73 arXiv IDs through the arXiv API, with title, first author
+Verified on 20 December 2026: all 163 DOIs resolve through Crossref (or
+DataCite) and all 74 arXiv IDs through the arXiv API, with title, first author
 and year matching in every case but one, `thomer2012fieldnotebooks`, whose
 entry follows the PDF's author order where Crossref lists a different first
-author. The remaining 74 entries are reports, books, blog posts and web pages
+author. The remaining 81 entries are reports, books, blog posts and web pages
 with no such identifier, checked by hand. Every entry
 is cited at least once, and every citation has a row in the claim audit
 (`../CLAIM_AUDIT_2026-10/`) giving the passage that supports it.
@@ -170,8 +172,16 @@ for the task-only diff, checks and remaining link limitations.
   [`PROPOSED_SOURCE_CORRECTION.patch`](../PROPOSED_SOURCE_CORRECTION.patch)
   (D3, 22 October 2026), and both sentences now cite it for the sandbox escape
   it reports.
-- KYBELE's expansion as the running example needs its design documents in
-  `../../literature/` before it can be written up.
+- KYBELE is written up from D10.2, D10.3 (draft v4), M10.4 and M10.5
+  (20 December 2026). The deliverable and both milestone reports are drafts:
+  recheck the figures in `10-local-first.tex` against the final versions. The
+  reports name different Qwen versions, so the text names none.
+- Literature of 20 December 2026: fifteen sources placed. Krier's paper and
+  Karpeles's book are listed in Appendix C as reading, unread. The iChatBio
+  eScience paper is cited for its existence only, from its citation record;
+  the PDF is still wanted. Left for the author: the CISA joint statement,
+  the Quanta interview with AlQuraishi, two blog posts on AI slop and the
+  openEuler post.
 - The combined Seth PDF supplied on 10 October contains both his target
   article and the Richards/Agüera y Arcas reply (pp. 76–77). Both are now
   cited together in the wider frame of Chapter 14 and in the people list in
