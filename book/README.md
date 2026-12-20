@@ -339,9 +339,11 @@ for the task-only diff, checks and remaining link limitations.
 - On 11 November 2026 A. Murat Eren's web tutorial on agentic coding for life
   scientists was added to the bibliography and Eren to the people list in
   Chapter 17, beside Wickham, with whom he disagrees on where beginners
-  should start. A 22-page tutorial built from the book, the workshop and his
+  should start. A tutorial built from the book, the workshop and his
   method is in `../tutorial/` as a draft for the author; see its README for
-  what was tested.
+  what was tested. It was rewritten on 20 December 2026 around KYBELE
+  (17 pages: architecture, literature review, agentic coding with Pi, MCP
+  and iChatBio).
 - On 14 November 2026 seven sources added to the literature folder that week
   were placed. Chapter 4 gains a perspective on foundation models for ecology
   (no complete one exists yet; language models know ecology from the
