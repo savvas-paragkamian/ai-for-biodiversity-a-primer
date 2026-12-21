@@ -1,13 +1,13 @@
 # AI in Practice, or: How I Learned to Stop Worrying and Love the Agent
 
-A toolbox and worked examples for biodiversity researchers, from the book
-*AI for Biodiversity: A Primer*. This folder is the hands-on companion to
-the workshop (programme in `../presentations/AGENDA.md`, slides in
-`../presentations/`): material for three chapters of the book, in R:
+A toolbox and worked examples for biodiversity researchers. This folder is
+the hands-on companion to the workshop (programme in
+`../presentations/AGENDA.md`, slides in `../presentations/`): three
+exercises, in R:
 
-- Chapter 10, "A First Agent Session" (`book/chapters/09b-first-agent-session.tex`)
-- Chapter 11, "A Weekly Literature Review" (`book/chapters/09c-weekly-literature.tex`)
-- Chapter 14, "Testing a Model on Your Own Task" (`book/chapters/11b-testing.tex`)
+- a first agent session (`session/`)
+- a weekly literature review (`literature/`)
+- testing a model on your own task (`testing/`)
 
 **All data in `session/` and `testing/` are invented for teaching.** The
 stations, dates, counts and coordinates do not describe real collections. Do
@@ -19,9 +19,9 @@ analyses. The literature folder works with real records; see its own README.
 - `session/`: the project the learner copies and lets an agent work in.
   It holds the data (`data/raw/`), the agent's rules (`AGENTS.md`) and
   permission settings for OpenCode (`opencode.json`) and Claude Code
-  (`.claude/settings.json`). Copy it elsewhere before starting; see Step 1
-  of Chapter 10.
-- `literature/`: the weekly literature review of Chapter 11, with a fixture
+  (`.claude/settings.json`). Copy it elsewhere before starting; deck 3
+  shows the steps.
+- `literature/`: the weekly literature review, with a fixture
   week and a frozen real week.
 - `testing/`: two sets of invented field notes, the annotation rules
   (`RULES.md`), an answer key for each set and three R scripts: a keyword
@@ -65,8 +65,8 @@ Models, with quantisation and context length as loaded:
   quantisation; the model allows 40,960 tokens of context and was loaded with
   32,768). Sampling settings and timings are in each run's `.json` sidecar.
 
-The hosted track of Chapter 10 (Claude Code) was not run. The assistant layer
-of Chapter 11 was not run in this copy; the author ran it twice on 19 October
+The hosted track of the first session (Claude Code) was not run. The assistant
+layer of the literature review was not run in this copy; the author ran it twice on 19 October
 2026 in the live repository, and `literature/README.md` reports those runs.
 
 ## Expected results

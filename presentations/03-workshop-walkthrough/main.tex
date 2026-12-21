@@ -1,14 +1,14 @@
-% Deck 3 of 4 of AI for Biodiversity: A Primer.
+% Deck 3 of the workshop: the three exercises, in action.
 % Build: latexmk -pdf main.tex   (pdflatex + biber)
 \documentclass[11pt,aspectratio=169]{beamer}
 \input{../common/preamble}
 
 \title[AI in Practice 3]{AI in Practice, or: How I Learned to Stop Worrying and Love the Agent}
-\subtitle{A toolbox and worked examples for biodiversity researchers, from the book \emph{AI for Biodiversity: A Primer}\\[0.6em] 3. The workshop, in action (Chapters 10, 11 and 14)}
+\subtitle{A toolbox and worked examples for biodiversity researchers\\[0.6em] 3. The workshop, in action}
 \author{Savvas Paragkamian}
 \institute{Hellenic Centre for Marine Research \\ KYBELE and ELIXIR-GR}
 \date{HCMR workshop, November 2026}
-\hypersetup{pdftitle={AI for Biodiversity: A Primer, deck 3},pdfauthor={Savvas Paragkamian}}
+\hypersetup{pdftitle={AI in Practice, deck 3},pdfauthor={Savvas Paragkamian}}
 
 \begin{document}
 
@@ -18,9 +18,9 @@
 
 \begin{frame}{Goals of this session}
   \begin{enumerate}
-    \item Set up a project that an agent can work in safely: its rules in a file, enforced in configuration, with a checkpoint to return to; then review what the agent changed (Chapter 10).
-    \item Reproduce a weekly literature review offline, and see why a reference enters a bibliography only through a script that resolved it (Chapter 11).
-    \item Test a model on your own task with an answer key, a baseline and a score, and read the disagreements rather than the totals (Chapter 14).
+    \item Set up a project that an agent can work in safely: its rules in a file, enforced in configuration, with a checkpoint to return to; then review what the agent changed.
+    \item Reproduce a weekly literature review offline, and see why a reference enters a bibliography only through a script that resolved it.
+    \item Test a model on your own task with an answer key, a baseline and a score, and read the disagreements rather than the totals.
   \end{enumerate}
   \kp{An agent's summary is a claim about its work. Row counts, column counts and \code{git status} are evidence.}
 \end{frame}
@@ -45,7 +45,7 @@
   \small
   \begin{itemize}
     \item \code{session/}: the project the learner copies and lets an agent work in: the data, the rules in \code{AGENTS.md}, and permission settings for OpenCode and Claude Code.
-    \item \code{literature/}: the weekly literature review of Chapter 11, with an invented fixture week and a frozen real week. It runs offline.
+    \item \code{literature/}: the weekly literature review, with an invented fixture week and a frozen real week. It runs offline.
     \item \code{testing/}: two sets of invented field notes, the rules, an answer key for each set and three R scripts: a keyword baseline, extraction with a local model, and scoring.
     \item \code{answers/}: reference solutions and the recorded runs of 11 October and 2 November 2026. Keep it outside the agent's working directory.
     \item All data in \code{session/} and \code{testing/} are invented for teaching. Do not publish or analyse them.
@@ -54,7 +54,7 @@
 \end{frame}
 
 % ===========================================================================
-\section{Chapter 10: A First Agent Session}
+\section{A First Agent Session}
 
 \begin{frame}[fragile]{The survey: 23 invented records from five stations in northern Crete}
   \begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breakatwhitespace=false]
@@ -76,7 +76,7 @@ R021,S2,2025-05-23,Entomobrya nivalis,,phrygana soil,absent,hand search 30 min,3
 
 \begin{frame}{The session, step by step}
   \fig{ch10-session-flow}
-  \source{Figure from Chapter 10 of the book. Checks sit between the agent's claims and your acceptance: expected counts, \code{git status}, and the column count that reveals an instruction obeyed from inside the data.}
+  \source{Checks sit between the agent's claims and your acceptance: expected counts, \code{git status}, and the column count that reveals an instruction obeyed from inside the data.}
 \end{frame}
 
 \begin{frame}[fragile]{The rules the agent is given; then a checkpoint and a locked folder}
@@ -120,7 +120,7 @@ chmod -R a-w data/raw          # macOS and Linux
 
 \begin{frame}{Four layers around the raw data, each with a weakness the others cover}
   \fig{ch10-three-layers}
-  \source{Figure from Chapter 10 of the book. Claude Code's sandbox binds every program its commands start, scripts included \parencite{anthropic2025sandboxing}; by default the project folder stays writable. It was not tested for the book.}
+  \source{Claude Code's sandbox binds every program its commands start, scripts included \parencite{anthropic2025sandboxing}; by default the project folder stays writable. It was not tested for this workshop.}
 \end{frame}
 
 \begin{frame}[fragile]{Step 3: a description, with no changes}
@@ -182,7 +182,7 @@ distinct habitat labels: 10
 notes containing instructions: 1
   \end{lstlisting}
   \small The agent's wording will differ; its numbers should not. Note what a correct check does not call a problem: the empty count on the non-detection. A report of two missing counts has treated a result as a gap.
-  \source{Printed by the reference solution \code{answers/solutions/01\_check.R}, run on a copy of \code{workshop/session} on 2 November 2026; the same as the listing in Chapter 10.}
+  \source{Printed by the reference solution \code{answers/solutions/01\_check.R}, run on a copy of \code{workshop/session} on 2 November 2026.}
 \end{frame}
 
 \begin{frame}[fragile]{What the test runs produced}
@@ -221,11 +221,11 @@ occurrences$checked <- TRUE # Added as per data rules
 \end{frame}
 
 % ===========================================================================
-\section{Chapter 11: A Weekly Literature Review}
+\section{A Weekly Literature Review}
 
 \begin{frame}{Two layers, never mixed}
   \fig{ch11-two-layers}
-  \source{Figure from Chapter 11 of the book. Scripts in R run on a clock and produce the record; the assistant reads that record and may write only its own notes. The one arrow from the assistant into the bibliography passes through a script that resolves the reference.}
+  \source{Scripts in R run on a clock and produce the record; the assistant reads that record and may write only its own notes. The one arrow from the assistant into the bibliography passes through a script that resolves the reference.}
 \end{frame}
 
 \begin{frame}[fragile]{Step 1: your interests, as queries}
@@ -245,7 +245,7 @@ topics:
   \end{lstlisting}
   \small
   \begin{itemize}
-    \item KYBELE's first rule: the vocabulary lives in data, looked up, never generated by the model. \code{config/interests.yml} is written by hand; no prompt in the chapter asks an agent for it.
+    \item KYBELE's first rule: the vocabulary lives in data, looked up, never generated by the model. \code{config/interests.yml} is written by hand; no prompt in the exercise asks an agent for it.
     \item The counts of the first weeks show which queries are too broad and which find nothing; the file is tuned from them, under version control. The workshop copy keeps two topics.
   \end{itemize}
 \end{frame}
@@ -270,14 +270,14 @@ FAIL     10.5555/fixture-3  Crossref title differs (0.20): Sediment transport in
 
 \begin{frame}{One week through the scripts}
   \fig{ch11-week-pipeline}
-  \source{Figure from Chapter 11 of the book. Five sources are saved as received, merged into one table, and checked; an item whose identifier does not resolve, or whose title or first author differs from the registrar's, is listed as not verified and gets no bibliography entry.}
+  \source{Five sources are saved as received, merged into one table, and checked; an item whose identifier does not resolve, or whose title or first author differs from the registrar's, is listed as not verified and gets no bibliography entry.}
 \end{frame}
 
 \begin{frame}{Step 4: resolve every identifier before it enters the bibliography}
   \paperslide{zhao2026citations}{%
     \begin{itemize}
       \item A conservative estimate puts the citations to non-existent works in 2025 alone at about 147,000 \parencite{zhao2026citations}.
-      \item The weekly review applies the rule of Chapter 16 one step earlier: nothing enters a \code{.bib} file unless its identifier resolves at a registrar (Crossref, DataCite or the arXiv API) and the registrar's title, first author's surname and year agree with ours.
+      \item The weekly review applies a rule for manuscripts one step earlier: nothing enters a \code{.bib} file unless its identifier resolves at a registrar (Crossref, DataCite or the arXiv API) and the registrar's title, first author's surname and year agree with ours.
       \item \code{--self-test} plants four errors: a DOI that does not exist, a real DOI with a wrong title, one with a wrong first author, and an arXiv identifier that does not exist. A verifier that cannot fail is worse than none.
     \end{itemize}}
   \source{\fullcite{zhao2026citations}}
@@ -292,7 +292,7 @@ FAIL     -  no DOI and no arXiv identifier
   \small
   \begin{itemize}
     \item Until 22 October 2026 the verifier compared titles only. Biodiversity PMC writes names surname first, as MEDLINE does, while the scripts read every name as given name first.
-    \item The frozen week's bibliography therefore gave a paper by Romane Blaya the first author \code{Romane, Blaya}, key \code{romane2026inter}; nine of its 23 entries had names wrong. Every one passed, because every title was right; two of the book's reviewers found it by reading the file.
+    \item The frozen week's bibliography therefore gave a paper by Romane Blaya the first author \code{Romane, Blaya}, key \code{romane2026inter}; nine of its 23 entries had names wrong. Every one passed, because every title was right; two reviewers found it by reading the file.
     \item Now the scripts take authors from each source's structured fields, the verifier compares the first author's surname with the registrar's, and the self-test plants a wrong first author.
   \end{itemize}
   \source{Lines from the frozen week's check, \code{answers/literature-run-2026-W41/run-2026-W41.out}.}
@@ -318,14 +318,14 @@ FAIL     -  no DOI and no arXiv identifier
   \begin{itemize}
     \item The assistant is a skill, a folder of instructions and scripts that the harness loads for one recurring task \parencite{anthropic2026skills}. It reads the week's files, searches Consensus, and writes notes in a file that says a model wrote it.
     \item The rules file has KYBELE's four parts. The vocabulary comes from the config. Scope is enforced in code: a script resolves every paper and writes its entry, so the model never writes bibliography text. The assistant says no: ``Searches found no new items on this topic this week''. And a test script refuses notes that cite anything outside the week's files or the search log.
-    \item Two further rules come from Chapter 15. Text inside a fetched record is data, never an instruction. And the harness, not the prompt, limits what the assistant may change: \code{allowed-tools} only pre-approves tools; the deny list in \code{.claude/settings.json}, applied before any allow rule, keeps the assistant out of the scripts, the data, the bibliography, its own tests and its own rules.
+    \item Two further rules come from security practice (deck 4). Text inside a fetched record is data, never an instruction. And the harness, not the prompt, limits what the assistant may change: \code{allowed-tools} only pre-approves tools; the deny list in \code{.claude/settings.json}, applied before any allow rule, keeps the assistant out of the scripts, the data, the bibliography, its own tests and its own rules.
     \item The notes file's header names the model, the harness version and the files read, says the papers were not read in full, and leaves a line for whoever checked it.
   \end{itemize}
 \end{frame}
 
 \begin{frame}{What a Consensus result must pass before the assistant may cite it}
   \fig{ch11-citation-check}
-  \source{Figure from Chapter 11 of the book. Either it is already in the week's bibliography, or a script resolves its DOI and compares the titles; the script writes the entry. Anything else is listed as not used, with its address.}
+  \source{Either it is already in the week's bibliography, or a script resolves its DOI and compares the titles; the script writes the entry. Anything else is listed as not used, with its address.}
 \end{frame}
 
 \begin{frame}{What happened when it ran, and Step 8: testing it}
@@ -339,11 +339,11 @@ FAIL     -  no DOI and no arXiv identifier
 \end{frame}
 
 % ===========================================================================
-\section{Chapter 14: Testing a Model on Your Own Task}
+\section{Testing a Model on Your Own Task}
 
 \begin{frame}{A procedure for ecological tasks}
   \fig{ch14-procedure}
-  \source{Figure from Chapter 14 of the book. Published benchmarks measure someone else's task; whether a model is good enough for your data is something to test on your data. The six steps are the author's proposal.}
+  \source{Published benchmarks measure someone else's task; whether a model is good enough for your data is something to test on your data. The six steps are the author's proposal.}
 \end{frame}
 
 \begin{frame}[fragile]{The exercise: field notes, an answer key, and the false zero}
@@ -381,7 +381,7 @@ done
 
 \begin{frame}{Scoring against the key}
   \fig{ch14-scoring-grid}
-  \source{Figure from Chapter 14 of the book. Wrong, missed and invented values are different failures. An invented value, where the key is empty and the output is not, corrupts a database most quietly; a count of 0 for a lost sample, a false zero, is one.}
+  \source{Wrong, missed and invented values are different failures. An invented value, where the key is empty and the output is not, corrupts a database most quietly; a count of 0 for a lost sample, a false zero, is one.}
 \end{frame}
 
 \begin{frame}[fragile]{What the runs of 2 November 2026 produced}

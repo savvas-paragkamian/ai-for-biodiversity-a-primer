@@ -1,14 +1,14 @@
-% Deck 1 of 4: Parts I and II of AI for Biodiversity: A Primer.
+% Deck 1 of the workshop: the landscape and the data.
 % Build: latexmk -pdf main.tex   (pdflatex + biber)
 \documentclass[11pt,aspectratio=169]{beamer}
 \input{../common/preamble}
 
 \title[AI in Practice 1]{AI in Practice, or: How I Learned to Stop Worrying and Love the Agent}
-\subtitle{A toolbox and worked examples for biodiversity researchers, from the book \emph{AI for Biodiversity: A Primer}\\[0.6em] 1. The landscape and the data (Chapters 1--6)}
+\subtitle{A toolbox and worked examples for biodiversity researchers\\[0.6em] 1. The landscape and the data}
 \author{Savvas Paragkamian}
 \institute{Hellenic Centre for Marine Research \\ KYBELE and ELIXIR-GR}
 \date{HCMR workshop, November 2026}
-\hypersetup{pdftitle={AI for Biodiversity: A Primer, deck 1},pdfauthor={Savvas Paragkamian}}
+\hypersetup{pdftitle={AI in Practice, deck 1},pdfauthor={Savvas Paragkamian}}
 
 \begin{document}
 
@@ -27,11 +27,11 @@
       touches it.
   \end{enumerate}
   \kp{The machine takes the drudgery, and the judgement stays with the
-    ecologist. That is the frame of the book.}
+    ecologist. That is the frame of this workshop.}
 \end{frame}
 
 % ===========================================================================
-\section{Chatbots, models and agents, and why now (Chapters 1 and 2)}
+\section{Chatbots, models and agents, and why now}
 
 \begin{frame}{How the field worked before computers}
   \small
@@ -40,9 +40,9 @@
       took an evening, a weekend or a season; the record-keeping, arithmetic,
       reading and writing around it took years, and much of that was done by
       assistants.
-    \item Chapter 1 opens with six portraits, each built from the four jobs
-      this book is about: gathering data, calculating, finding what has been
-      written, and writing it up.
+    \item Six portraits follow, each built from the four jobs this workshop
+      is about: gathering data, calculating, finding what has been written,
+      and writing it up.
     \item D'Arcy Thompson (1860--1948), R.\,A. Fisher (1890--1962), Claude
       Shannon (1916--2001), John Tukey (1915--2000), Robert May (1936--2020)
       and William Michener, who built the record-keeping the others did
@@ -54,7 +54,7 @@
   \end{itemize}
   \medskip
   Nobody in that story timed the clerical steps between decisions. The
-  earliest timing the book has found is Licklider's, on the next slide.
+  earliest timing found is Licklider's, on the next slide.
 \end{frame}
 
 \begin{frame}{D'Arcy Thompson: fishery statistics and a fur-seal census}
@@ -158,7 +158,6 @@
       pattern is repeating.
   \end{itemize}
   \fig[0.40\textheight]{ch01-two-lineages}
-  \source{Figure from Chapter 1 of the book.}
 \end{frame}
 
 \begin{frame}{The model is a function}
@@ -193,7 +192,6 @@
     \item Two harnesses running the same model can behave quite differently.
   \end{itemize}
   \fig[0.44\textheight]{ch01-model-chatbot-agent}
-  \source{Figure from Chapter 1 of the book.}
 \end{frame}
 
 \begin{frame}[fragile]{The whole idea, in pseudocode}
@@ -213,7 +211,6 @@ while not done and turns < max_turns:   # <- a budget stops it too
   can delete your files, and where the security risk lives (deck 4).
   \kp{\code{AGENTS.md} is not a wish list. It is a contract that closes
     failures you have seen. Write it after something goes wrong, not before.}
-  \source{Listing from Chapter 1 of the book.}
 \end{frame}
 
 \begin{frame}{Why now? Three trends met}
@@ -251,7 +248,7 @@ while not done and turns < max_turns:   # <- a budget stops it too
 \end{frame}
 
 % ===========================================================================
-\section{Powers and limitations (Chapter 3)}
+\section{Powers and limitations}
 
 \begin{frame}{What language models are good at}
   \small
@@ -291,7 +288,6 @@ while not done and turns < max_turns:   # <- a budget stops it too
     it enters a manuscript. Every one, not a sample. A resolver catches
     invented papers, not real ones cited for claims they do not make, so open
     the cited passage too.}
-  \source{Figure from Chapter 3 of the book.}
 \end{frame}
 
 \begin{frame}{Sycophancy, and the delusional spiral}
@@ -307,7 +303,6 @@ while not done and turns < max_turns:   # <- a budget stops it too
     \item It does most damage late in an analysis, alone, with a result you
       want to be true. Each remedy in the figure cuts one arrow.
   \end{itemize}
-  \source{Figure from Chapter 3 of the book.}
 \end{frame}
 
 \begin{frame}{Five more limits}
@@ -332,7 +327,7 @@ while not done and turns < max_turns:   # <- a budget stops it too
 \end{frame}
 
 % ===========================================================================
-\section{Applications in biology and ecology (Chapter 4)}
+\section{Applications in biology and ecology}
 
 \begin{frame}{The fullest review for ecologists}
   \paperslide{mammides2026llmecology}{%
@@ -379,7 +374,7 @@ while not done and turns < max_turns:   # <- a budget stops it too
       \item Scripts kept paragraphs naming two taxa and an interaction word;
         the model filled a fixed table; names were matched to the NCBI
         Taxonomy; a person checked a sample.
-      \item Chapter 11's weekly review has the same shape: scripts on both
+      \item The weekly literature review has the same shape: scripts on both
         sides of the model (decks 2 and 3).
     \end{itemize}}
   \source{\fullcite{keck2026interactions}}
@@ -417,7 +412,6 @@ while not done and turns < max_turns:   # <- a budget stops it too
       0.5--92\% of them \parencite{munch2026phenotypes}. Invented names, which
       no model can have seen, are one control.
   \end{itemize}
-  \source{Figure from Chapter 4 of the book.}
 \end{frame}
 
 \begin{frame}{The dissent: is ecology ready?}
@@ -455,7 +449,6 @@ while not done and turns < max_turns:   # <- a budget stops it too
   \end{itemize}
   \kp{Before applying a model to an ecological question, ask what would have
     to be true of the data for the answer to be valid, and whether it is.}
-  \source{Figure from Chapter 4 of the book.}
 \end{frame}
 
 \begin{frame}{Foundation models for ecology: a design, not yet a model}
@@ -470,8 +463,8 @@ while not done and turns < max_turns:   # <- a budget stops it too
         outside the training domain.
       \item More than 10 billion data products in about 30 large datasets:
         the open question is whether they can be harmonised and cleaned
-        around their biases (Chapter 5).
-      \item A test from theory (Chapter 14): can known relationships, such
+        around their biases.
+      \item A test from theory: can known relationships, such
         as those of metabolic theory, be recovered from the trained model?
     \end{itemize}}
   \source{\fullcite{gardiner2026foundation}}
@@ -495,7 +488,7 @@ while not done and turns < max_turns:   # <- a budget stops it too
 \end{frame}
 
 % ===========================================================================
-\section{AI-ready data, and protecting your own (Chapters 5 and 6)}
+\section{AI-ready data, and protecting your own}
 
 \begin{frame}{What ``AI-ready'' hides}
   \fig[0.21\textheight]{ch05-commons}
@@ -515,7 +508,6 @@ while not done and turns < max_turns:   # <- a budget stops it too
   \kp{When someone asks you to make data ``AI-ready'', ask: ready for whom,
     under what licence, with what attribution, and does anything come back to
     the people who maintain it?}
-  \source{Figure from Chapter 5 of the book.}
 \end{frame}
 
 \begin{frame}{Open weight is not open source}
@@ -544,8 +536,8 @@ while not done and turns < max_turns:   # <- a budget stops it too
   the dataset. Data that are safe to retrieve can still be unsafe to train on
   \parencite{legner2026aireadydata}.
   \source{Redrawn from \citeauthor{legner2026aireadydata}
-    (\citeyear{legner2026aireadydata}), Figure 5; notes from Chapter 5 of the
-    book.}
+    (\citeyear{legner2026aireadydata}), Figure 5; the notes under each
+    dimension are the author's.}
 \end{frame}
 
 \begin{frame}{What makes biodiversity records fit for a model}
@@ -561,7 +553,7 @@ while not done and turns < max_turns:   # <- a budget stops it too
       \item flags for machine-derived records, unverified until a person
         checks.
     \end{itemize}
-    The springtail survey of Chapter 10 keeps a non-detection and an effort
+    The springtail survey of the first exercise keeps a non-detection and an effort
     column for this reason. A model cannot ask the collector what was left
     out.}
   \source{\fullcite{wieczorek2012darwincore}}
@@ -581,7 +573,6 @@ while not done and turns < max_turns:   # <- a budget stops it too
       with your access, and its tool descriptions are text the model may obey
       (deck 4).
   \end{itemize}
-  \source{Figure from Chapter 5 of the book.}
 \end{frame}
 
 \begin{frame}{From inside the institutions: three pillars}
@@ -600,8 +591,8 @@ while not done and turns < max_turns:   # <- a budget stops it too
     single-cell molecular readouts. This emerging approach promises new
     insights into rare and transient molecular states and their dynamics.
   \end{quote}
-  The second pillar is the subject of Chapter 5; the first is where agents
-  have begun to work at the bench (Chapter 4).
+  The second pillar is the subject of this section; the first is where agents
+  have begun to work at the bench.
   \source{Jan Korbel (EMBL), on a session at the Falling Walls Science Summit
     2026 \parencite{korbel2026pillars}.}
 \end{frame}
@@ -622,7 +613,6 @@ while not done and turns < max_turns:   # <- a budget stops it too
       anyway, and 22 to 28 per cent were right where chance was 20 (a
       preprint, \cite{rayeed2026clade}).
   \end{itemize}
-  \source{Figure from Chapter 5 of the book.}
 \end{frame}
 
 \begin{frame}[fragile]{A research tree, PARA-shaped}
@@ -647,7 +637,6 @@ while not done and turns < max_turns:   # <- a budget stops it too
     \item Raw reads belong in a public archive; the project keeps what points
       at them. The sample sheet is the record.
   \end{itemize}
-  \source{Listing from Chapter 6 of the book.}
 \end{frame}
 
 \begin{frame}[fragile]{Raw data is read-only}
@@ -668,7 +657,6 @@ shasum -a 256 -c data/raw.sha256     # verify later: every line OK, exit status 
     \item The workshop's rules say it to the agent: ``\code{data/raw/} is
       READ-ONLY. Never edit, move or overwrite files there.''
   \end{itemize}
-  \source{Listing and figure from Chapter 6 of the book.}
 \end{frame}
 
 \begin{frame}{Backup 3-2-1, Git, and plain text}
@@ -685,7 +673,6 @@ shasum -a 256 -c data/raw.sha256     # verify later: every line OK, exit status 
     \item Plain text lasts, and agents handle it best; sequence data keep
       their own formats (FASTQ, BAM, CRAM, HDF5).
   \end{itemize}
-  \source{Figure from Chapter 6 of the book.}
 \end{frame}
 
 % ===========================================================================

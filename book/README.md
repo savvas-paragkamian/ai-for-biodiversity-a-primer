@@ -39,7 +39,7 @@ author's own project's drafts, and the text says so.
 
 ## Contents
 
-About 48,000 words, 172 pages (20 December 2026).
+About 48,300 words, 174 pages (21 December 2026).
 
 | Part | Chapters |
 |---|---|
@@ -87,7 +87,7 @@ instead, change `\DeclareGraphicsExtensions{.png}` in `preamble.tex` to
 ```
 main.tex          parts and chapter includes
 preamble.tex      packages, formatting, biblatex setup
-references.bib    318 entries, grouped by theme
+references.bib    322 entries, grouped by theme
 figures/          46 diagrams: style.tex, tikz/ sources, pdf/ png/ svg/ outputs,
                   README.md with the style rules and an index
 chapters/
@@ -106,11 +106,11 @@ chapters/
 Assembled from the `.bib`, `.ris` and `.bibtex` files in `../../literature/`,
 plus entries taken from the PDFs there.
 
-Verified on 20 December 2026: all 163 DOIs resolve through Crossref (or
+Verified on 21 December 2026: all 164 DOIs resolve through Crossref (or
 DataCite) and all 74 arXiv IDs through the arXiv API, with title, first author
 and year matching in every case but one, `thomer2012fieldnotebooks`, whose
 entry follows the PDF's author order where Crossref lists a different first
-author. The remaining 81 entries are reports, books, blog posts and web pages
+author. The remaining 84 entries are reports, books, blog posts and web pages
 with no such identifier, checked by hand. Every entry
 is cited at least once, and every citation has a row in the claim audit
 (`../CLAIM_AUDIT_2026-10/`) giving the passage that supports it.

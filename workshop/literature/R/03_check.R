@@ -7,7 +7,7 @@
 #               wrong title, a real DOI with a wrong first author, an arXiv identifier
 #               that does not exist) and two good ones; passes only if the bad ones
 #               fail and the good ones pass (needs the network)
-# The title check is the one scripts/verify_bib.py makes in the book: similarity is
+# The title check is the one scripts/verify_bib.py makes: similarity is
 # 1 - edit distance / length of the longer normalised title, threshold 0.85. The
 # author check compares surnames in lowercase ASCII and accepts one that contains
 # the other (particles, compound surnames). A year more than one apart fails; one
@@ -244,7 +244,7 @@ self_test <- function() {
     stringsAsFactors = FALSE)
   # the good cases take their title, first author and year from the resolver itself, so they must
   # pass whatever the paper is; wrong_title keeps the right author, wrong_author the right title:
-  # the real first author of 10.1145/3644815.3644945 is Barnett, which the book itself once cited
+  # the real first author of 10.1145/3644815.3644945 is Barnett, which was once cited here
   # as Kurniawan et al., an error a title-only check cannot see
   c1 <- resolve_doi(d$doi[1]); d$title[1] <- c1$title; d$first_author[c(1, 3)] <- c1$first_author; d$year[c(1, 3)] <- c1$year
   c4 <- resolve_doi(d$doi[4]); d$title[4] <- c4$title

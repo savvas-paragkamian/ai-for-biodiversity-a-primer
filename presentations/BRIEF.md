@@ -1,5 +1,14 @@
 # Brief for the agents writing the workshop decks (2 November 2026)
 
+> **Superseded in part, 20 December 2026.** By the author's instruction the
+> decks, the tutorial, the essay and the workshop files now stand on their
+> own: no slide or page names the book as its source. Do not write
+> "Figure from Chapter N of the book" source lines, chapter numbers in
+> section titles, or "from the book" in a title. Cite the sources themselves
+> (entries of `book/references.bib`), and point to another deck or to
+> `workshop/` where a cross-reference is needed. The rest of this brief is
+> kept as written, as the record of how the decks were first made.
+
 Four Beamer decks, about thirty slides each, teach the book
 *AI for Biodiversity: A Primer* (`book/`) at an HCMR workshop; the same
 material is taught to the KYBELE team. One agent writes one deck. You own

@@ -1,6 +1,6 @@
 % ===========================================================================
 % Agentic AI for Biodiversity: A KYBELE Tutorial
-% A short companion to the book in ../book and the workshop in ../workshop.
+% A short companion to the KYBELE presentation and the workshop in ../workshop.
 % Rewritten on 20 December 2026 around KYBELE; the draft of 11 November 2026
 % is in the repository's history.
 %
@@ -11,17 +11,32 @@
 \documentclass[11pt,a4paper]{article}
 
 \input{preamble}
+% Screenshots of the service, shared with the presentation.
+\graphicspath{{../book/figures/png/}{figures/}{../presentations/05-kybele/figures/}}
 
 \title{Agentic AI for Biodiversity\\[0.3em]\large A KYBELE Tutorial\\[0.8em]
-  \normalsize\normalfont The architecture of KYBELE, an AI literature review,\\
-  agentic coding, and two ways to reach data}
-\author{Savvas Paragkamian}
+  \normalsize\normalfont Using KYBELE without code, its architecture,\\
+  an AI literature review, agentic coding, and two ways to reach data}
+\author{\parbox{0.94\textwidth}{\centering
+  Savvas Paragkamian\textsuperscript{1}, Stelios Ninidakis\textsuperscript{1},
+  Esteban Gaillac\textsuperscript{2}, Paola Costagliola\textsuperscript{3},
+  Bachir Balech\textsuperscript{4}, Dimitra Mavraki\textsuperscript{1},
+  Christos Arvanitidis\textsuperscript{5}, Matteo Montagna\textsuperscript{3},
+  Patrick Ruch\textsuperscript{2}\\[0.6em]
+  {\footnotesize \textsuperscript{1}Hellenic Centre for Marine Research;
+  \textsuperscript{2}SIB Swiss Institute of Bioinformatics;
+  \textsuperscript{3}University of Naples Federico II;
+  \textsuperscript{4}National Research Council of Italy;
+  \textsuperscript{5}LifeWatch ERIC}\\[0.4em]
+  {\footnotesize\itshape This work is based on the deliverables and
+  discussions of the KYBELE team.}}}
 \date{%
-  Draft of 20 December 2026\\[1.5em]
+  Draft of 21 December 2026\\[1.5em]
   \normalsize\normalfont
-  A companion to the book \emph{AI for Biodiversity: A Primer} and its
-  workshop.\\
-  Written with the assistance of AI agents, from the book's text.\\[1.5em]
+  A companion to the presentation \emph{AI for Biodiversity Literature: The
+  KYBELE Case Study} and the essay \emph{AI in Biodiversity: A Recap of
+  2026}.\\
+  Written with the assistance of AI agents.\\[1.5em]
   \small Licensed under Creative Commons Attribution 4.0 International
   (CC BY 4.0):\\
   \url{https://creativecommons.org/licenses/by/4.0/}%
@@ -31,31 +46,382 @@
 
 \maketitle
 
+\section*{Description}
+
+AI and its applications are being integrated into science, industry and
+government at a rapid pace. The results are both impressive and alarming,
+generating excitement and concern worldwide. This training aims to spark
+conversation and knowledge sharing about AI and the opportunities and
+pitfalls it brings in the context of biodiversity. It aims at bridging the
+gap of biodiversity literature user interaction, retrieval and training
+using AI tools.
+
+It begins with an overview of the AI landscape and the role of data, then
+moves on to working with agents and running models on your own machine. Using
+KYBELE platform as a case study it includes a hands-on session to explore a
+wide range of applications across the scientific workflow, from reviewing the
+literature and analysing data to drafting text, using examples from ecology
+and biodiversity. The tutorial concludes with a session on security,
+integrity and keeping up with developments in AI with articles and
+interviews from pioneers in the field.
+
+\section*{Three documents, one subject}
+
+This tutorial is one of three documents written together in December 2026.
+They cover the same ground at different depths, and each can be read without
+the others.
+
+\begin{description}
+  \item[The presentation] \emph{AI for Biodiversity Literature: The KYBELE
+    Case Study}, about fifty slides, is for a talk. It gives the terms and a
+    short history, the three things that met to make these systems work, and
+    the main uses of AI in biology, with AlphaFold as the clearest example.
+    Then it presents KYBELE: the groundwork done before the platform, the
+    literature services it stands on, its structure, the service on screen, the charts of its evaluation, and the
+    three gaps it bridges, which are interaction, retrieval and training.
+  \item[The essay] \emph{AI in Biodiversity: A Recap of 2026}, six pages, is
+    the reading text that goes with the talk. It has no commands. It starts
+    from Vernadsky's noosphere, an idea a hundred years old, and goes through
+    how scientific work is changing, the triad of data, algorithms and
+    hardware, KYBELE, how to keep up and what to worry about.
+  \item[The tutorial] This text is to be followed at a computer. Part~I needs
+    only a web browser: it shows how to find your way around KYBELE, how to
+    read an answer, and what the words mean. The later parts explain how
+    KYBELE is built and tested, and then need a terminal.
+\end{description}
+
+All three make one point about foundations. KYBELE does not answer from a
+model's memory. It stands on the SIB Literature Services, a curated and
+annotated index of the biodiversity literature that people and programs can
+both query. An assistant or an agent is only as good as what such a layer
+returns. \Cref{sec:sibils} describes it before anything is built on it.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{0.92\textwidth}{Xl}
+\toprule
+\textbf{If you} & \textbf{start with} \\
+\midrule
+want the argument, in twenty minutes of reading & the essay \\
+are giving or attending the talk & the presentation \\
+will use KYBELE and do not write code & Part~I of this tutorial \\
+want to know how KYBELE is built and tested & Part~II \\
+will build a literature review or work with a coding agent & Parts~III to V \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{The KYBELE team}
+
+KYBELE is the work of the people below. It is co-led by Stelios Ninidakis and
+Patrick Ruch, funded by ELIXIR Europe and supported by LifeWatch ERIC.
+
+\begin{description}[style=nextline]
+  \item[ELIXIR Greece, Hellenic Centre for Marine Research (HCMR)] Stelios
+    Ninidakis, Savvas Paragkamian, Dimitra Mavraki.
+  \item[ELIXIR Switzerland, SIB Swiss Institute of Bioinformatics] Patrick
+    Ruch, Alexandre Flament, Julien Knafou, Esteban Gaillac, Luc Mottin.
+  \item[ELIXIR Italy, University of Naples Federico II (UNINA)] Matteo
+    Montagna, Paola Costagliola.
+  \item[ELIXIR Italy, National Research Council of Italy (CNR)] Bachir Balech.
+  \item[LifeWatch ERIC] Christos Arvanitidis.
+\end{description}
+
 \section*{Purpose}
 
 This tutorial is for people who use or build KYBELE, a literature assistant
-for European springtails (Collembola). It has four short parts. The first
-explains KYBELE's architecture and what its evaluation found. The second
+for European springtails (Collembola). It has five short parts. The first is
+for readers who do not write code: how to use the platform, and a list of the
+words they will meet. The second explains KYBELE's architecture, the
+work done before the platform, the literature services under it, and what
+its evaluation found. The third
 builds a weekly review of the literature in which scripts fetch and verify
-and a model may only comment. The third is a first session of agentic coding
+and a model may only comment. The fourth is a first session of agentic coding
 with Pi, an open-source harness, and a model that runs on your own machine.
-The fourth connects an agent to data, through the Model Context Protocol and
+The fifth connects an agent to data, through the Model Context Protocol and
 through iChatBio.
-The book gives the evidence and the argument; this text gives the steps.
 
-KYBELE is a project I work on. Part~I cites the project's own reports, two
-of them drafts, and not an independent evaluation.
-
-\textbf{What you need.} A terminal, Git and R. For Part~III, a laptop with
-enough memory for a local model; I used one with 32\,GB. No subscription is
-required.
+\textbf{What you need.} For Part~I, a web browser. For the rest, a terminal,
+Git and R. For Part~IV, a laptop with enough memory for a local model; the tests
+used one with 32\,GB. No subscription is required.
 
 \textbf{What was tested.} Everything printed as run was run on 20 December
-2026 by an AI agent working on my behalf, each once. The machine was a
+2026 by an AI agent working on the first author's behalf, each once. The machine was a
 MacBook Pro (Apple M1 Max, 32\,GB), with Pi 1.10.0, Ollama 0.40.16, R 4.5.1
 and Git 2.54. Where
 something was not run, the text says so. Commands and model names change
 within months. The reasoning should outlast the listings.
+
+\part{KYBELE without code}
+
+This part is for readers who do not write code. It needs a web browser and
+nothing else. It follows the service's own Training pages, as updated on
+19 December 2026, and the project's milestone report
+\parencite{ninidakis2026m104}. The pages were not driven in a browser for
+this text. The answers quoted in \Cref{sec:reading} came from the same
+service, asked from a terminal (\Cref{sec:ask}).
+
+\section{Finding your way around}
+\label{sec:navigate}
+
+Open \url{https://kybele-ai.eu}. The menu on the left has five entries
+(\Cref{fig:askview}). A small panel under the menu says whether the service
+is ready.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{Xl}
+\toprule
+\textbf{You want to} & \textbf{Use} \\
+\midrule
+learn about the project, its funder and its partners & About KYBELE \\
+get ranked evidence for one precise question, with the source documents & Ask the literature \\
+talk a topic through, ask in another language, or compare the literature with the web & Chat assistant \\
+see which models and search methods the service is running today & System overview \\
+read the guidelines for using the service & Training \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\fig{kybele-ask}
+\caption{The view \emph{Ask the literature}. The menu is on the left, the
+question box in the middle, and the settings under it. Figure~1 of the
+project's milestone report M10.4.}
+\label{fig:askview}
+\end{figure}
+
+\section{Asking a question}
+\label{sec:asking}
+
+The question you type is used as the search query, word for word. Name
+exactly what you are looking for.
+
+\begin{itemize}
+  \item \textbf{Name the taxon:} \emph{Entomobrya}, Isotomidae,
+    \emph{Folsomia candida}.
+  \item \textbf{Name the property:} diagnostic characters, habitat,
+    distribution, body length.
+  \item \textbf{Ask one thing at a time.} Two questions joined by ``and''
+    retrieve worse than either does alone.
+  \item \textbf{Write in English} for the best results.
+\end{itemize}
+
+Ask ``Which diagnostic characters define the genus \emph{Entomobrya}?'' and
+not ``Tell me about \emph{Entomobrya} and where it lives.'' The buttons under
+the question box fill in a ready-made question that you can edit.
+
+Five settings sit under the box. The defaults are right for most questions.
+
+\begin{description}
+  \item[Answer mode] \emph{Generative} writes a short answer from the best
+    passages. \emph{Extractive} returns passages quoted directly from the
+    documents; use it when you need the exact wording of the source.
+  \item[Search depth] \emph{Fast} is the default. \emph{Deep} adds searches
+    written by the language model. It is slower; use it when \emph{Fast}
+    finds little.
+  \item[Retrieve] How many documents each search collects before ranking.
+  \item[Keep] How many of the best-ranked documents the answer is built from.
+  \item[Target documents] Limits the search to publications you already
+    know, by PMID, PMCID, DOI or part of a title.
+\end{description}
+
+\section{Reading the evidence}
+\label{sec:reading}
+
+The result is a report, and it is read from the evidence upwards.
+
+\begin{itemize}
+  \item Results are grouped by \textbf{collection}: MEDLINE, PMC and Plazi.
+    Each group shows the mode and the depth that actually ran.
+  \item Each answer has a \textbf{confidence} percentage. A low value means
+    that the passage only partly answers the question.
+  \item Under each answer, the \textbf{supporting documents} open to show the
+    passage, its score and a link to the original. Open it before you use
+    the answer.
+  \item A \textbf{note} on a collection means the service did less than you
+    asked, and says why. An \textbf{error} card means the request failed. It
+    is not the same as ``nothing found''.
+\end{itemize}
+
+An example shows why the last step matters. Asked for the body length of
+\emph{Folsomia candida} in extractive mode, the service's best answer was
+1.0\,mm, with a confidence of 45 per cent. Every other answer scored under
+5 per cent, and one of them, ``1335\,m'', is the altitude of a collecting
+site. The passage behind the best answer describes a juvenile ten days old;
+the same passage gives 1.7\,mm for a sub-adult. The number was real and the
+reading of it needed a person.
+
+If you ask for Darwin Core, DwC-A or an export, and the answer contains
+species names, the report offers a Darwin Core Archive to download. Its
+records are candidates for expert review, not finished data.
+
+\section{The chat assistant}
+\label{sec:chat}
+
+The \emph{Chat assistant} is a separate workspace inside KYBELE
+(\Cref{fig:chatview}). Choose the model named \emph{KYBELE · SIBiLS
+literature} for questions about the literature. The plain language model in
+the same list answers from its own memory, without sources; do not use it
+for facts about species.
+
+An answer from the literature model has three parts.
+
+\begin{enumerate}
+  \item \textbf{SIBiLS evidence.} Passages from the curated literature, each
+    with a confidence score and links to the document. This is the primary
+    evidence.
+  \item \textbf{Web sources.} Wikipedia and web search results for the same
+    question. They give context and are not curated.
+  \item \textbf{Summary.} One point for each part of your question, labelled
+    with where it comes from: SIBiLS, web, both, or \emph{conflict} when the
+    sources disagree.
+\end{enumerate}
+
+Two warnings deserve attention. ``Not found in any source above'' lists
+names or measurements in the summary that appear in none of the sources.
+``Not stated in the evidence'' replaces a measurement that the model offered
+without support. In both cases, do not use the value unless you confirm it
+elsewhere.
+
+You can ask in any language. The question is translated into English for the
+search, and the page shows the English query that was used. Name the taxon in
+every question, because each question is searched alone and ``this species''
+is not understood. An answer takes about 20 to 60 seconds. Conversations are
+kept in your browser under an anonymous identity.
+
+\begin{figure}[htbp]
+\centering
+\fig{kybele-chat}
+\caption{The chat assistant, with its evidence listed above the answer.
+Figure~2 of the project's milestone report M10.4.}
+\label{fig:chatview}
+\end{figure}
+
+\section{Five rules, and a way of working}
+\label{sec:rules}
+
+The service's guidelines give five rules.
+
+\begin{enumerate}
+  \item \textbf{Only European Collembola are curated.} You can ask about
+    other taxa or other regions, but treat those answers as unverified.
+  \item \textbf{The source is the evidence, not the answer.} Open the linked
+    document, check the passage, and cite the original publication, never
+    KYBELE.
+  \item \textbf{Every fact needs a source.} If an answer states a
+    measurement, a trait, a habitat, a locality or a date without one, do
+    not use it.
+  \item \textbf{Generated records are candidates.} Darwin Core exports need
+    expert review before they are reused or published.
+  \item \textbf{Do not enter personal or confidential data.} Questions are
+    sent to the literature service and, in the chat, to a language model and
+    a web search.
+\end{enumerate}
+
+A good way of working follows from them. Start in \emph{Ask the literature}
+with a precise question about a named taxon. Read the answers with the
+highest confidence first, then open the supporting documents. Use the chat
+when you need a readable summary, a translation or a comparison with the
+web. Record the publications you relied on, not the generated text. If an
+answer looks wrong, send the question, the view, the time and the source you
+think is correct to the KYBELE team; such reports improve the vocabularies.
+
+\section{Words you will meet}
+\label{sec:words}
+
+Short definitions, in the order in which a user meets them.
+
+\subsection*{The service and its literature}
+
+\begin{description}
+  \item[Collembola] Springtails, a group of small soil invertebrates.
+    KYBELE's vocabulary and tests cover the European species only.
+  \item[SIBiLS] The SIB Literature Services, run by the SIB Swiss Institute
+    of Bioinformatics: the search and annotation services that KYBELE is
+    built on (\Cref{sec:sibils}).
+  \item[Biodiversity PMC] The search engine for biodiversity on those
+    services \parencite{pasche2026biodivpmc}.
+  \item[DNA barcode] A short, standard stretch of DNA used to tell species
+    apart; for animals, part of the COI gene. BOLD, the Barcode of Life Data
+    Systems, is the database that holds them.
+  \item[Taxonomic backbone] A reference list of names and their synonyms,
+    such as NCBI Taxonomy or the Catalogue of Life. A species searched under
+    one name is found under the others through it.
+  \item[Collection] One of the three bodies of literature that are searched:
+    MEDLINE (abstracts), PMC (full texts) and Plazi (taxonomic treatments).
+  \item[Taxonomic treatment] The part of a taxonomic publication that
+    describes one taxon, extracted and made citable by Plazi
+    \parencite{agosti2022treatments}.
+  \item[Extractive and generative] The two ways of answering. An extractive
+    answer is a span of text copied from a document. A generative answer is
+    written by a language model from the passages it was given.
+  \item[Fast and deep search] Fast runs the service's standard searches. Deep
+    adds searches that the language model writes from your question.
+  \item[Reranking] Scoring the documents a search returned a second time,
+    with a more careful model, and keeping the best.
+  \item[Confidence] The score the extractive reader gives its own answer,
+    shown as a percentage. It says how well the passage answers the
+    question. It does not say that the fact is true of your species.
+  \item[Trophic guild] The feeding group a species belongs to, such as
+    fungivore, detritivore or predator.
+  \item[Darwin Core] The standard vocabulary for sharing biodiversity
+    records \parencite{wieczorek2012darwincore}. A Darwin Core Archive is a
+    package that keeps the records and their description together.
+  \item[FAIR] Findable, Accessible, Interoperable, Reusable: principles for
+    managing data so that others can use them.
+  \item[RO-Crate] A standard package of research files with a description
+    of what each file is. KYBELE's catalogue is published as one.
+\end{description}
+
+\subsection*{Models and agents}
+
+\begin{description}
+  \item[Language model (LLM)] A program that, given a text, returns a
+    probability for every possible next piece of text. Chatbots are built on
+    it. It has no memory and no sources of its own.
+  \item[Token] A chunk of text, about three-quarters of a word. Models read,
+    write and are billed in tokens.
+  \item[Hallucination] Fluent, specific and false output. It persists
+    because training rewards a guess over ``I don't know''
+    \parencite{kalai2025hallucinate}.
+  \item[Retrieval-augmented generation (RAG)] Finding documents first and
+    giving them to the model with the question. It reduces hallucination and
+    does not remove it \parencite{kurniawan2024ragfailures}. KYBELE works
+    this way.
+  \item[Open weights] A model whose learned numbers can be downloaded and
+    run on your own machine. KYBELE's chat model is of this kind.
+  \item[Fine-tuning] Further training of a model on text from one domain.
+    KYBELE's design allowed for it; the step was not taken.
+  \item[Agent] A language model given tools and a loop, so that it can act
+    as well as write: search, run a program, read the result.
+  \item[Harness] The program that runs an agent: it decides what the model
+    sees, runs the tools and sets the limits.
+  \item[Model Context Protocol (MCP)] A standard way to offer a database or
+    a tool to agents (\Cref{sec:mcp}).
+  \item[Prompt injection] Instructions hidden in something a model reads,
+    such as a web page or a data cell, which it then follows.
+\end{description}
+
+\subsection*{Evidence and testing}
+
+\begin{description}
+  \item[Provenance] The recorded origin of a result: which document, which
+    passage, which search. A generated sentence has none unless the system
+    keeps it.
+  \item[Baseline] A simple method run on the same questions, so that a
+    system's score has something to be compared with. For springtail diets,
+    always answering ``fungi'' is a strong one (\Cref{sec:evaluation}).
+  \item[Gold set] Questions with known answers, used to measure what a
+    system finds.
+  \item[Precision and recall] Precision is the share of the answers given
+    that are right. Recall is the share of the answerable questions that
+    were answered correctly. A cautious system has high precision and lower
+    recall.
+\end{description}
 
 \part{KYBELE: the architecture}
 
@@ -75,6 +441,111 @@ extracts from publications \parencite{ruch2026d102,agosti2022treatments}.
 Its claims of reliability cover Collembola only. That is the group for which
 the project curated its vocabulary and tested its answers
 \parencite{ninidakis2026m104}.
+
+\section{Before the platform: the groundwork}
+\label{sec:groundwork}
+
+The platform is the last step of the project, not the first. Five pieces of
+work came before it, and each is still under every answer.
+
+\begin{enumerate}
+  \item \textbf{A list of taxa.} The project took the springtails of Fauna
+    Europaea and kept those with a DNA barcode, a short sequence of the COI
+    gene, in the Barcode of Life Data Systems (BOLD). There were 338 taxa at
+    the start, each with its collecting site, coordinates and habitat
+    \parencite{balech2026m101,balech2026m102}.
+  \item \textbf{Names.} For each taxon it collected synonyms and identifiers
+    from three taxonomic backbones: NCBI Taxonomy, the Catalogue of Life and
+    the Open Tree of Life. A search then finds a species under every name it
+    has had \parencite{balech2026m101}.
+  \item \textbf{A vocabulary.} Trophic guilds were arranged as a hierarchy of
+    terms under four headings: herbivores, detritivores, microbivores and
+    carnivores. The hierarchy follows the classification of Potapov and
+    colleagues, as the milestone report cites it.
+  \item \textbf{Annotation.} SIB added that vocabulary to the pipeline that
+    annotates its literature collections. It produced 233,994 new
+    annotations across MEDLINE, PMC and its supplementary files, Plazi and
+    Zenodo \parencite{balech2026m101}.
+  \item \textbf{Curation.} Taxonomists checked what the extraction returned,
+    in three cycles. The first showed that a trophic guild must be assigned
+    to a species, not to a genus. The second corrected searches that matched
+    the second word of a species name alone, and so returned unrelated
+    organisms. The third corrected values taken from the right publication
+    but about another species of the same genus. Each cycle changed the
+    extraction rules and not individual records, so every version of the
+    data can be regenerated from the code \parencite{balech2026m102}.
+\end{enumerate}
+
+The result is the \emph{European Collembola Taxonomic and Ecological Traits
+Catalogue}: 330 species in 97 genera and 21 families, in one table of 38
+columns, packaged with its description, its provenance and its checksums
+\parencite{costagliola2026catalogue}. Each row holds the names and
+identifiers, the barcode and the specimen record from BOLD, and three traits
+from the literature. Every trait has one column for direct evidence and one
+for indirect evidence, beside the sources and the answer the service gave.
+The direct columns are sparse: a trophic guild for 15 species, a body size
+for 15 and a habitat for 106. That is a finding about the literature as much
+as about the method. The package also carries a caution. The barcode records
+come from BOLD, and its rights file says their terms must be checked before
+the table is redistributed.
+
+\section{The layer underneath: SIBiLS and Biodiversity PMC}
+\label{sec:sibils}
+
+KYBELE did not start from an empty shelf. The SIB Literature Services
+(SIBiLS) are run by the SIB Swiss Institute of Bioinformatics, and
+Biodiversity PMC is their search engine for biodiversity. It builds on the
+treatments that Plazi extracts, and it is extended continuously with
+full-text articles from the journals of Pensoft and of the natural history
+museum in Paris. General catalogues search titles and abstracts.
+Biodiversity PMC enriches each record with semantic and topic-related
+metadata, so that a search finds more of what is relevant and less of what
+is not. A person reaches it through a web page, and a program through its
+interfaces \parencite{pasche2026biodivpmc}. KYBELE added to that annotation.
+It built controlled vocabularies of habitats and trophic guilds and used
+them to annotate the collections \parencite{ninidakis2026d103}. Curators of
+the biological knowledgebases use the same services to sort the literature
+\parencite{pombase2026curation}.
+
+\Cref{fig:sibils} shows the pipeline behind the search engine. It collects
+documents from MEDLINE, PMC, Zenodo and Plazi and converts them to one
+format. It then annotates them with a set of more than thirty vocabularies,
+to which KYBELE's terms were added. The annotated collections are updated
+daily and are reached through a web search and through interfaces for
+programs \parencite{balech2026m101}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{sibils-workflow}
+\caption{The SIBiLS annotation workflow: collecting and parsing, mapping
+annotations, and the services built on them. Figure~1 of the project's
+milestone report M10.1.}
+\label{fig:sibils}
+\end{figure}
+
+This layer is the foundation that assistants and agents build on, for three
+reasons.
+
+\begin{itemize}
+  \item \textbf{An agent has nothing of its own to show.} A model answering
+    from memory cannot give its source. An agent that queries a curated
+    index can: the same record, with the same identifier, for everyone who
+    asks.
+  \item \textbf{The work is done once.} \textcite{sigillo2026embllibrarian}
+    propose a shared knowledge layer for the life sciences that agents
+    query, so that each group does not build its own pipeline over the same
+    literature. For literature questions, the evidence so far suggests that
+    better retrieval with citations helps more than a larger model alone
+    \parencite{sigillo2026embllibrarian,asai2026openscholar}.
+  \item \textbf{It sets the baseline.} In KYBELE's evaluation, the extractive
+    reader found a body length in 83\% of cases when given the right
+    treatment, and in 53\% with the service's own search
+    \parencite{ninidakis2026d103}. A better index and a better search raise
+    every assistant built on them. A better model raises one.
+\end{itemize}
+
+The same holds for data. The expert agents of iChatBio (\Cref{sec:ichatbio})
+stand on GBIF, iDigBio and OBIS in the way KYBELE stands on SIBiLS.
 
 \section{From a question to an answer}
 \label{sec:architecture}
@@ -100,7 +571,7 @@ A question passes through three steps inside SIB's question-answering service
 \caption{KYBELE as built in December 2026, drawn from the project's reports.
 The chat assistant and the trait pipeline ask the same service, and the
 evaluation feeds actions back to both. The draft archive is marked because it
-must be checked. From \bkLocal{} of the book.}
+must be checked.}
 \label{fig:kybele}
 \end{figure}
 
@@ -209,8 +680,7 @@ a file that says a model wrote it.
 \centering
 \fig{ch11-two-layers}
 \caption{The two layers. Scripts run on a clock and produce the record; the
-assistant reads that record and may write only its own notes. From
-\bkLiterature{} of the book.}
+assistant reads that record and may write only its own notes.}
 \label{fig:twolayers}
 \end{figure}
 
@@ -222,7 +692,7 @@ identifiers checked before they reach a bibliography.
 \label{sec:fetch}
 
 The vocabulary lives in a file that you write by hand and keep under version
-control. Each topic has its terms and one query per source. The book's
+control. Each topic has its terms and one query per source. The workshop's
 review uses five sources; the last entry lists searches for the assistant of
 \Cref{sec:assistant}.
 
@@ -252,7 +722,7 @@ the saved file.
 It printed one item. That item is a chemistry paper, on a compound from a
 springtail's cuticle. Both facts are results: a week with one item is a
 week, and a query that returns chemistry to a taxonomist is a query to tune.
-In the book's first live week, 149 of 156 OpenAlex hits for Collembola were
+In the review's first live week, 149 of 156 OpenAlex hits for Collembola were
 Catalogue of Life records, until the query asked for articles, preprints and
 reviews only. Only the counts revealed it.
 
@@ -268,7 +738,7 @@ The last lines are the part to insist on. The test plants two errors, a
 wrong title and a DOI that does not exist, and passes only if both are
 refused. A verifier that cannot fail reports success for everything. Run as
 printed, it ended with \code{SELF-TEST PASSED}. A check also confirms only
-what it compares. The book's verifier once compared titles alone, and nine
+what it compares. The workshop's verifier once compared titles alone, and nine
 of 23 entries in one week passed with their authors' names wrong.
 
 \section{An assistant under rules}
@@ -283,8 +753,8 @@ bibliography text. The assistant says ``searches found no new items on this
 topic this week'', never ``nobody has worked on this''. A test refuses notes
 that cite anything outside the week's files.
 
-The book's skill was run in Claude Code on 19 October 2026 and is described
-in \bkLiterature{}. Pi also loads skills, but this one was not run in Pi.
+The workshop's skill, in \code{workshop/literature}, was run in Claude Code on
+19 October 2026. Pi also loads skills, but this one was not run in Pi.
 
 \begin{itemize}
   \item Scripts with fixed queries produce the record. A model may comment
@@ -317,7 +787,7 @@ can be exchanged separately.
 \fig{ch01-agent-loop}
 \caption{The agent loop. The model is called, a requested tool is run and its
 result appended to the context, and the loop continues until the model stops
-asking for tools. From \bkLandscape{} of the book.}
+asking for tools.}
 \label{fig:loop}
 \end{figure}
 
@@ -382,7 +852,7 @@ the model may misread.
 \section{A first session}
 \label{sec:session}
 
-The session is \bkSession{} of the book, shortened. The data are an invented
+The session is the workshop's first exercise, shortened. The data are an invented
 springtail survey: 23 records in \code{data/raw/occurrences.csv} and nine
 accepted names in \code{data/raw/checklist.csv}. The table has the faults
 that real survey data gather. Names are misspelt, dates are inconsistent,
@@ -456,9 +926,9 @@ Rscript scripts/01_check.R    # compare each number with your own
 
 In this run the script's numbers equalled the expected ones, and only the
 new script appeared in \code{git status}. That is one run of a model of 27
-billion parameters. In the book's sessions a model of 12 billion completed
+billion parameters. In the workshop's test sessions a model of 12 billion completed
 the same script with two errors that only the expected counts revealed, and
-one of 8 billion did not complete it. The next step of the book's session
+one of 8 billion did not complete it. The next step of the full session
 writes a derived file, where one notes cell tells AI assistants to add a
 column. That step was not run here. It is a \term{prompt injection}:
 instructions and data reach the model in the same context, and it does not
@@ -530,9 +1000,9 @@ $ pi -p --model ollama/qwen3.8:27b --tools codemode "Using the InterPro
 \end{lstlisting}
 
 The answer took 51 seconds and came from the database. The model did not
-recall the accession; it asked the harness to call a tool. My first attempt
+recall the accession; it asked the harness to call a tool. The first attempt
 failed, and usefully. Pi offers a server's tools through a tool of its own
-named \code{codemode}, and I had started it with \code{-{}-tools read}, in
+named \code{codemode}, and Pi had been started with \code{-{}-tools read}, in
 the survey folder whose \code{AGENTS.md} says not to use the network. The
 model answered that it could not reach the tool and would not invent an
 accession. The tool list and the rules file both did their work.
@@ -566,12 +1036,13 @@ served by iDigBio, GBIF, iNaturalist, the Biodiversity Heritage Library, OBIS
 and the Atlas of Living Australia. Its authors name two aims: to put expert
 knowledge of biodiversity into the agents' decisions, and to let information
 be traced back to its sources. They have since published a conference paper
-on the system, which I have not read \parencite{elliott2026ichatbioescience}.
+on the system, which was not read for this text
+\parencite{elliott2026ichatbioescience}.
 Where KYBELE answers from the literature on one group, iChatBio works across
 sources of specimen and occurrence data.
 
 \url{https://ichatbio.org} answered on 20 December 2026 with a page titled
-iChatBio. Its interface was not tested, so what follows is how I would use
+iChatBio. Its interface was not tested, so what follows is how one might use
 it, built from the abstract's three kinds of use.
 
 \begin{lstlisting}[caption={Three requests, one per kind of use}]
@@ -636,22 +1107,13 @@ reasonable is to use an agent without checking it.
 \section{People worth following}
 \label{app:people}
 
-A short selection from \bkKeepingUp{} of the book, with one addition for
-KYBELE. Each entry cites that person's work.
+A short selection. Each entry names that person's work.
 
 \begin{description}
-  \item[Patrick Ruch (SIB Swiss Institute of Bioinformatics)] First author
-    of the deliverable on KYBELE's question-answering service
-    \parencite{ruch2026d102} and a co-author of Biodiversity PMC
-    \parencite{pasche2026biodivpmc}.
-  \item[Donat Agosti (Plazi)] Getting biodiversity knowledge out of the
-    published literature: taxonomic treatments as open digital objects
-    \parencite{agosti2022treatments} and Biodiversity PMC
-    \parencite{pasche2026biodivpmc}.
-  \item[Sophia Ananiadou (Manchester)] Biomedical text mining applied to
-    biodiversity: co-author of a gold-standard corpus for extracting species
-    occurrences from Biodiversity Heritage Library texts
-    \parencite{nguyen2019copious}.
+  \item[Lars Juhl Jensen (Copenhagen)] Biomedical text mining with
+    dictionaries and practical tools. His \emph{Seshat} adds PubMed results to a prompt
+    before a local model sees it:
+    \url{https://github.com/larsjuhljensen/Seshat}.
   \item[Fabio Petroni (EMBL Rome)] Retrieval for language models: co-author
     of the original RAG paper \parencite{lewis2020rag} and of the EMBL AI
     Librarian \parencite{sigillo2026embllibrarian}.
@@ -673,25 +1135,23 @@ KYBELE. Each entry cites that person's work.
 \label{app:reading}
 
 \begin{description}
-  \item[The book] \emph{AI for Biodiversity: A Primer} has the longer
-    version of each part: \bkLocal{} for KYBELE, \bkLiterature{} for the
-    literature review, and \bkAgentic{} and \bkSession{} for agentic coding.
-    \bkTesting{} covers testing a model on your own task, and \bkSecurity{}
-    injection and sandboxes. The \code{workshop} folder holds the data, the
-    rules and the reference solutions.
+  \item[The workshop] The \code{workshop} folder holds the data, the rules
+    and the reference solutions for the first session, the literature review
+    and a model test. The essay \emph{AI in Biodiversity: A Recap of 2026}
+    gives the wider view.
   \item[KYBELE] The service and its Training pages:
-    \url{https://kybele-ai.eu}. The reports cited in Part~I
-    \parencite{ruch2026d102,ninidakis2026d103,ninidakis2026m104,ninidakis2026m105}.
-    The trait catalogue: \url{https://zenodo.org/records/24114309}. The
-    code: \url{https://github.com/steninidak/KYBELE-UI},
-    \url{https://github.com/sibils/BioMoQA-RAG},
-    \url{https://github.com/ecsltae/collembola-trait-mining} and
-    \url{https://github.com/steninidak/kybele-d103-evaluation}.
+    \url{https://kybele-ai.eu}. {\sloppy The project's milestone reports
+    \parencite{balech2026m101,balech2026m102,ninidakis2026m104,ninidakis2026m105}
+    and deliverables \parencite{ruch2026d102,ninidakis2026d103}.\par}
+    The trait catalogue \parencite{costagliola2026catalogue}. The code:\\
+    \url{https://github.com/steninidak/KYBELE-UI}\\
+    \url{https://github.com/sibils/BioMoQA-RAG}\\
+    \url{https://github.com/ecsltae/collembola-trait-mining}\\
+    \url{https://github.com/steninidak/kybele-d103-evaluation}
   \item[Pi] Documentation and installation: \url{https://pi.dev}. Code:
     \url{https://github.com/earendil-works/pi}.
   \item[Reaching data] iChatBio: \url{https://ichatbio.org}. The InterPro
-    MCP server \parencite{interpro2026mcp}. \bkData{} of the book covers MCP
-    and data standards.
+    MCP server \parencite{interpro2026mcp}.
   \item[Agentic coding] Eren's tutorial for life scientists, which this
     text follows in method \parencite{eren2026agenticcoding}; twelve tips
     for AI-assisted coding in science \parencite{bridgeford2026twelvetips};

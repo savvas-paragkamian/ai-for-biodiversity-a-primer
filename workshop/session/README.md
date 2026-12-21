@@ -1,6 +1,6 @@
 # Collembola survey, northern Crete (invented teaching data)
 
-A practice project for the chapter "A First Agent Session". The records in
+A practice project for a first agent session. The records in
 `data/raw/occurrences.csv` are invented and contain deliberate problems.
 Do not publish or analyse them.
 

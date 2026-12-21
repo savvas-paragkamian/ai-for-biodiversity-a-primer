@@ -1,10 +1,9 @@
-# Workshop: a weekly literature review (Chapter 11)
+# Workshop: a weekly literature review
 
-The hands-on material for Chapter 11 of *AI for Biodiversity: A Primer*,
-"A Weekly Literature Review" (`book/chapters/09c-weekly-literature.tex`). It
+The hands-on material for a weekly literature review. It
 is a copy of the author's `weekly-literature` repository reduced to two
-topics, with two weeks of data that run offline, so that the counts printed
-in the chapter can be reproduced on any machine without an API call.
+topics, with two weeks of data that run offline, so that its counts
+can be reproduced on any machine without an API call.
 
 **The week `2026-W00` is invented** (six fixture records across four sources;
 one abstract contains an instruction aimed at AI assistants). **The week
@@ -17,7 +16,7 @@ Do not cite anything from these files without opening the paper.
 
 ```
 config/interests.yml     two topics: Collembola, and coastal soil metagenomes
-R/                       the scripts of the chapter (00_common to 04_write,
+R/                       the scripts (00_common to 04_write,
                          run_week, skill_verify, freeze_week)
 tests/                   check_notes.R, recall.R, gold.csv, pushback.md, results.csv
 docs/assistant-rules.md  the eight rules of the assistant skill
@@ -45,7 +44,7 @@ verifier's self-test and for a live week.
 
 ## Exercise
 
-Copy this folder outside the book's repository and run, from inside the copy:
+Copy this folder outside this repository and run, from inside the copy:
 
 ```bash
 Rscript R/03_check.R --self-test          # needs the network; must print SELF-TEST PASSED
@@ -117,8 +116,8 @@ cached answer` and the item is verified by title, as before.
 `Rscript R/03_check.R --self-test` plants four failures and two good
 identifiers: a DOI that does not exist, a real DOI with a wrong title, a
 real DOI with a wrong first author (`10.1145/3644815.3644945`, whose first
-author is Barnett; the planted "Kurniawan" is the error the book's own
-bibliography carried until this revision, and a title-only check cannot see
+author is Barnett; the planted "Kurniawan" is an error the project's own
+bibliography once carried, and a title-only check cannot see
 it), an arXiv identifier that does not exist, and the two good ones.
 
 ## The author-name bug, as a worked example
@@ -129,7 +128,7 @@ function that expects "Given Surname", so the frozen week's bibliography
 read `author = {Romane, Blaya and Léo, Rocher ...}` with the key
 `romane2026inter`, and the merge kept that string because it was the longest.
 The verifier passed every one of them: it compared titles, and the titles
-were right. Two of the book's three reviewers found it by reading the `.bib`
+were right. Two of three reviewers found it by reading the `.bib`
 file; the third asked for the first-author comparison. Nine of the 23 entries of week 2026-W41 were affected; the keys that
 changed are `xiuwen2026genotype` to `zhou2026genotype`, `jie2026metabolic`
 to `wang2026metabolic`, `romane2026inter` to `blaya2026inter`,
@@ -147,7 +146,7 @@ the best-ranked string rather than the longest and records which source it
 came from in the `authors_source` column, and the verifier compares the
 first author's surname with the registrar's. `Rscript R/02_normalise.R
 --self-test` parses a planted record from each source and checks that the
-structured names win a disagreement. The lesson is the chapter's: a check
+structured names win a disagreement. The lesson: a check
 that cannot fail on the error you are worried about is not a check of that
 error.
 
@@ -177,7 +176,7 @@ restriction must hold.
 ## Scheduling files
 
 `.github/workflows/weekly.yml` and `launchd/org.paragkamian.weekly-literature.plist`
-are the two clocks the chapter describes; `docs/scheduling.md` compares them
+are the two clocks; `docs/scheduling.md` compares them
 with a third. The workflow sets `permissions: contents: write` (the default
 token of a repository created since February 2023 is read-only), pins each
 action to a full commit SHA with the release in a comment, and declares a
@@ -210,7 +209,7 @@ fixture week `2026-W00` is invented and carries no third-party text.
 
 The skill needs a Claude Code session with the Consensus MCP server, and
 Consensus is a paid subscription (the author's plan allowed 500 searches a
-month in October 2026; the current terms are in the book's Appendix D). It
+month in October 2026; check the current terms). It
 was not run in this workshop copy. The author ran it twice on 19 October
 2026 for week 2026-W42 in the live repository
 (<https://github.com/savvas-paragkamian/weekly-literature>, `tests/results.csv`
@@ -225,7 +224,7 @@ ready.
 
 ## Gold set and recall
 
-`tests/gold.csv` lists twelve papers from the book's bibliography with the
+`tests/gold.csv` lists twelve papers from the project's bibliography with the
 date each was first published, taken from Crossref or the arXiv API on
 22 October 2026. `tests/recall.R` scores a paper once it was first published
 inside the recorded range and its window of two weeks has passed before the

@@ -11,12 +11,12 @@ of deck 0 in `../presentations/00-setup/` cover the same ground.
 | Layer | For | Tested with (2 November 2026) |
 |---|---|---|
 | A terminal: macOS, Linux, or WSL on Windows | everything | macOS; nothing was tested on Windows |
-| R, with `ellmer` for the testing exercise | Chapters 10, 11, 14 | R 4.5.1, ellmer 0.5.0 |
+| R, with `ellmer` for the testing exercise | the three exercises | R 4.5.1, ellmer 0.5.0 |
 | Git | the checkpoint before every agent session | 2.54 (Apple); 2.56.0 is current at git-scm.com |
 | Ollama and one model | the local track | Ollama 0.40.13; `gemma4:12b` (session), `qwen3:8b` (extraction) |
-| A harness: OpenCode, Claude Code or Codex | Chapter 10 | OpenCode 1.17.11, Claude Code 2.1.316, Codex 0.162.1 |
+| A harness: OpenCode, Claude Code or Codex | the first agent session | OpenCode 1.17.11, Claude Code 2.1.316, Codex 0.162.1 |
 
-The book's advice for Windows (Chapter 8) is a Linux environment inside
+The advice for Windows is a Linux environment inside
 Windows (WSL); the harnesses also run natively, with the differences noted
 below.
 
@@ -56,7 +56,7 @@ ollama run gemma4:12b       # a chat; /bye leaves it
 ```
 
 A 12B model at four bits needs about 8 GB of memory and the context adds
-more (Chapter 13); 16 GB runs it, 32 GB runs it comfortably. The test runs
+more; 16 GB runs it, 32 GB runs it comfortably. The test runs
 used `gemma4:12b-mlx-32k` on Apple silicon and `qwen3:8b`; see `README.md`.
 
 **The context.** Ollama's default context depends on the graphics memory
@@ -74,7 +74,7 @@ ollama ps                                   # CONTEXT must show the new value
 ```
 
 A larger context needs more memory. The vendor advises 64K for agents.
-Source: <https://docs.ollama.com/context-length>; Chapter 8 and Appendix D.
+Source: <https://docs.ollama.com/context-length>.
 
 ## OpenCode
 
@@ -90,9 +90,9 @@ opencode upgrade                                   # later
 Hosted providers: type `/connect` in the interface and paste a key; it is
 stored under `~/.local/share/opencode/`. Local models: a `provider` block in
 the project's `opencode.json` points at Ollama; `session/opencode.json` is a
-complete example, with the permission rules of Chapter 10. The two settings
+complete example, with the permission rules of the first session. The two settings
 that cause most local-agent failures are the model's `"tool_call": true` and
-the `limit.context` (Chapter 8).
+the `limit.context`.
 
 Source: <https://opencode.ai/docs/> (install, providers, cli, keybinds).
 
@@ -128,15 +128,15 @@ codex --oss --local-provider ollama    # a local model through Ollama
 ```
 
 Sign in with a ChatGPT plan or an API key (`codex login --with-api-key`).
-Settings live in `~/.codex/config.toml`. Codex was not used in the book's
+Settings live in `~/.codex/config.toml`. Codex was not used in the workshop's
 test runs; its commands here come from `codex --help` and its documentation.
 
 Source: <https://github.com/openai/codex>, <https://developers.openai.com/codex>.
 
 ## Git in ten commands
 
-Commit before an agent starts, read the diff after, keep a way back
-(Chapters 6 and 10). Deny `git reset --hard`, `git clean` and `git push`
+Commit before an agent starts, read the diff after, keep a way back.
+Deny `git reset --hard`, `git clean` and `git push`
 in the harness configuration, as `session/opencode.json` and
 `session/.claude/settings.json` do.
 
@@ -188,16 +188,16 @@ and each tool's `--help`, read 2 November 2026; the Memory row from
 <https://code.claude.com/docs/en/memory>, <https://opencode.ai/docs/rules/>
 and the Codex `AGENTS.md` page, read 4 November 2026.
 
-**Tokens and context.** A token is about four characters (Chapter 7). An
+**Tokens and context.** A token is about four characters. An
 agent re-sends the whole session every step, so prompts reach tens of
-thousands of tokens (Chapter 13). When the window fills, old context is cut
+thousands of tokens. When the window fills, old context is cut
 and the agent forgets: watch the context display and compact, or start a new
 session, at a natural break. Local models have no usage meter; their cost is
 the wait before the first token.
 
 **Unattended runs.** The permission rules still apply. Never use a "skip
-permissions" flag outside a container with no network (Chapter 15). Save the
-output under `logs/` with the date, the model and the prompt (Chapter 9).
+permissions" flag outside a container with no network. Save the
+output under `logs/` with the date, the model and the prompt.
 
 ## Two-minute check before the session
 

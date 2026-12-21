@@ -1,7 +1,6 @@
 # Registration: AI in Practice, or: How I Learned to Stop Worrying and Love the Agent
 
-*A toolbox and worked examples for biodiversity researchers, from the book
-AI for Biodiversity: A Primer*
+*A toolbox and worked examples for biodiversity researchers*
 
 **Date:** [DATE], 10:00 to 16:30
 **Venue:** [VENUE, e.g. HCMR, Heraklion, Crete, with the room; or the online link]
@@ -9,8 +8,7 @@ AI for Biodiversity: A Primer*
 **Contact:** [EMAIL]
 **Registration deadline:** [DEADLINE]
 
-Thank you for your interest. The workshop is a one-day course taught from
-the book *AI for Biodiversity: A Primer* and its hands-on companion. The
+Thank you for your interest. The workshop is a one-day course with a hands-on companion. The
 morning has two lecture sessions: the landscape and the data, then working
 with agents and running models on your own machine. After lunch comes a
 short setup session, then the hands-on session in R. It has three parts: a
@@ -66,7 +64,7 @@ text. "Other (please specify)" is the tool's own "Other" option.
 
 The first fifteen options are the research directions of IMBBC, as the
 institute lists them; the next four are EMBRC's thematic areas; the last two
-cover the rest of HCMR and the book's readers.
+cover the rest of HCMR and the workshop's wider audience.
 
 - Marine biodiversity
 - Ecology and ecosystem management
@@ -333,7 +331,7 @@ Questions before then: [EMAIL].
   (fifteen research directions, two sectors) and from the thematic areas on
   <https://www.embrc.eu/> on 8 November 2026. Oceanography and Taxonomy and
   systematics were added for the Institute of Oceanography and for the
-  book's readers.
+  workshop's wider audience.
 - The programme paragraph and the memory note follow `AGENDA.md` and
   `../workshop/SETUP.md`; update them together.
 - Timing: thirteen required questions, most of them one click, come to about

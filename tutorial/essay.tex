@@ -1,0 +1,275 @@
+% ===========================================================================
+% AI in Biodiversity: A Recap of 2026
+% A companion essay to the KYBELE presentation (presentations/05-kybele),
+% written from the note of 20 December 2026 in NOTES.md. It borrows the
+% layout of the project's deliverables in a simpler form. It is not a
+% contractual deliverable.
+%
+% Build:  latexmk -pdf essay.tex      (pdflatex + biber, like main.tex)
+% ===========================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\input{preamble}
+% The logos are the ones prepared for deck 5.
+\graphicspath{{figures/}{../presentations/05-kybele/figures/}}
+\hypersetup{pdftitle={AI in Biodiversity: A Recap of 2026},
+  pdfauthor={Savvas Paragkamian, Stelios Ninidakis, Esteban Gaillac, Paola
+    Costagliola, Bachir Balech, Dimitra Mavraki, Christos Arvanitidis, Matteo
+    Montagna, Patrick Ruch}}
+
+\begin{document}
+
+% --- header, after the project's deliverables ------------------------------
+\noindent
+\includegraphics[height=1.25cm]{elixir}\hfill
+\includegraphics[height=1.15cm]{hcmr}\hfill
+\includegraphics[height=1.15cm]{sib}\hfill
+\includegraphics[height=0.8cm]{unina}\hfill
+\includegraphics[height=1.15cm]{cnr}\hfill
+\includegraphics[height=1.15cm]{lifewatch}
+
+\medskip
+\begin{center}
+  {\small ELIXIR Commissioned Service [Science Tier, BFSP]\\
+  KYBELE: Knowledge Yield from Biodiversity Literature through Large Language
+  Model (LLM) Extraction\par}
+  \bigskip
+  {\LARGE\bfseries AI in Biodiversity: A Recap of 2026\par}
+  \medskip
+  {\small Savvas Paragkamian\textsuperscript{1}, Stelios
+  Ninidakis\textsuperscript{1}, Esteban Gaillac\textsuperscript{2}, Paola
+  Costagliola\textsuperscript{3}, Bachir Balech\textsuperscript{4}, Dimitra
+  Mavraki\textsuperscript{1}, Christos Arvanitidis\textsuperscript{5}, Matteo
+  Montagna\textsuperscript{3}, Patrick Ruch\textsuperscript{2}\par}
+  \smallskip
+  {\footnotesize \textsuperscript{1}Hellenic Centre for Marine Research;
+  \textsuperscript{2}SIB Swiss Institute of Bioinformatics;
+  \textsuperscript{3}University of Naples Federico II;
+  \textsuperscript{4}National Research Council of Italy;
+  \textsuperscript{5}LifeWatch ERIC\par}
+  \smallskip
+  {\footnotesize\itshape This work is based on the deliverables and
+  discussions of the KYBELE team.\par}
+\end{center}
+
+\medskip
+\noindent
+\begin{tabularx}{\textwidth}{@{}lXll@{}}
+\toprule
+Essay & A companion to the KYBELE presentation & GR-HCMR & December 2026 \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\noindent Tier: Science\\
+Priority Area: Biodiversity, Food Security and Pathogens (BFSP)
+
+\section*{Executive Summary}
+
+A hundred years after Vernadsky's \emph{The Biosphere} and the first use of
+the word noosphere, language models and agents reached every stage of
+scientific work. This essay looks back at 2026 for biodiversity research. It
+shows how the work is changing, names the triad of data, algorithms and
+hardware behind the change, and describes what KYBELE built on the literature
+services and what its evaluation found. It then turns to keeping up, and
+closes on jagged intelligence, intelligence as a commodity, and craft and
+meaning.
+
+\section{A hundred years of the noosphere}
+
+In 1926 Vladimir Vernadsky published \emph{The Biosphere}, and the French
+edition that followed in 1929 brought the monograph international attention
+\parencite{vernadsky1938noosphere}. A second idea was born in the same years.
+Vernadsky lectured at the Sorbonne in 1922--1923. The discussions that
+followed led Pierre Teilhard de Chardin and Edouard Le Roy to propose a new
+layer growing out of the biosphere, a layer of thought that they called the
+\term{noosphere}. Teilhard first wrote the word in 1925, and Le Roy's lecture
+of 1926 put it into print \parencite{vidal2024noosphere}.
+
+Vernadsky gave the idea a material meaning. He called scientific thought a
+planetary phenomenon. Thought, in his account, acts on the Earth as a
+geological force, which it could do ``only in our time, when Homo sapiens has
+embraced the entire biosphere with his life and cultural work''
+\parencite{vernadsky1938noosphere}.
+
+A century later, machines read and write the record that Vernadsky had in
+mind. This essay asks what that changed for the study of biodiversity in
+2026, and what it did not.
+
+\section{The same work, done differently}
+
+The work of a scientist has long had the same stages: gather data, calculate,
+find what has been written, and write it up. In 1962 John Tukey measured a
+trade-off on himself. Screening 36 values with pen, paper and slide rule took
+two or three times as long as a desk calculator, but it also taught him two
+or three times as much. He judged the computer indispensable for large,
+incomplete records, provided that a statistician could ``spot and follow up
+clues in the print-out'' \parencite{tukey1962future}. William Michener later
+wrote the workflow down as a data life cycle (plan, collect, assure,
+describe, preserve, discover, integrate, analyse), and noted that field data
+still arrive on hand-written sheets \parencite{michener2012ecoinformatics}.
+
+In 2026 language models, and the agents built on them, reached every one of
+those stages, and three examples show the range. AlphaFold is the clearest. How a protein folds was an open problem for close to a century, until
+the second version of AlphaFold was over 90 per cent accurate in 2020 and the
+problem was declared all but solved. The field did not end; it moved to
+harder problems instead \parencite{evans2026alquraishi}. The second example
+is a laboratory, AutoDNA, in which agents plan molecular-biology experiments
+and run more than twenty kinds of instrument, while people are limited to
+maintenance such as replenishing reagents \parencite{wu2026autodna}. The
+third, iChatBio, is built for biodiversity data. Its chat agent splits a
+request and hands the parts to expert agents, which reach data served by
+GBIF, iDigBio and OBIS. Each expert agent runs as a service of
+its own, so that others can add agents and an answer can be traced to its
+source \parencite{elliott2025ichatbio}.
+
+Tukey's condition applies to each of these uses. A model asked for references
+from memory can invent them, and one audit found about 147,000 references to
+papers that do not exist in 2025 alone \parencite{zhao2026citations}. In the
+same way, code that runs is not yet code that is right. The clerical work
+moves to the machine, but the clues in the print-out still need a person.
+
+\section{The triad: data, algorithms, hardware}
+
+Three things met to make this possible. Hardware came first: graphics
+processors, built to draw triangles, are fast at what neural networks do,
+which is multiplying large matrices in parallel. The algorithm was the
+transformer of 2017, which such hardware can train in parallel, and the data
+came from pretraining on the accessible text of the internet.
+
+For biodiversity the three are not equally within reach. Training a frontier
+model is beyond any university and the algorithms are published, but the data
+is different. Curated, standardised records with known provenance are the
+one of the three that the field owns, and they took decades of work by
+collectors, curators and data managers. This is why KYBELE's design puts the
+expertise in vocabularies, rules and tests, and treats the model as the part
+that can be replaced.
+
+\section{KYBELE}
+
+KYBELE is an ELIXIR Commissioned Service with partners in Greece, Switzerland
+and Italy. It built a system for extracting biodiversity knowledge from the
+scientific literature, with European springtails (Collembola) as the
+demonstrator \parencite{ninidakis2026d103}.
+
+The system stands on a layer that existed before it. The SIB Literature
+Services (SIBiLS) index MEDLINE, PubMed Central and the taxonomic treatments
+that Plazi extracts \parencite{ninidakis2026d103}. Biodiversity PMC, their
+search engine for biodiversity, enriches each record with semantic metadata
+and serves a person through a web page and a program through its interfaces
+\parencite{pasche2026biodivpmc}. This layer is the baseline that agents build
+on, because a model answering from memory cannot show its source, whereas an
+agent that queries a curated index can. Its answer is then as good as what
+the index returns, and KYBELE's evaluation put a number on that dependence.
+Given the right document, a body length was read in 83 per cent of cases;
+with the service's own search, in 53 per cent \parencite{ninidakis2026d103}.
+
+The platform was the last step. Before it, the partners listed
+338 European springtail taxa that have a DNA barcode and collected their
+synonyms from the taxonomic backbones. They arranged trophic guilds as a
+vocabulary and added it to the annotation of the literature. Taxonomists then
+checked the extracted traits in three cycles, and each cycle changed the
+extraction rules, not individual records \parencite{balech2026m102}.
+
+The problem that KYBELE addresses is an old one. The literature grows faster
+than anyone can read it, and catalogues that search titles and abstracts
+return much that is irrelevant and miss what matters
+\parencite{pasche2026biodivpmc}. To address this, KYBELE answers a question
+in three steps: it searches the three collections, reranks what it finds, and
+passes the best documents to one of two readers. BioBERT extracts a span of
+text, whereas a generative model writes a short answer, and a browser
+interface shows the passages behind each. A trait pipeline asked the service
+about 330 species and produced a table of trophic guild, body size and
+habitat, with direct and indirect evidence kept apart
+\parencite{ninidakis2026d103}.
+
+The evaluation is the part that other projects can reuse
+\parencite{ninidakis2026d103}. On 126 questions drawn from taxonomic
+treatments, the service answered 45 per cent correctly end to end and gave a
+wrong value for 11 per cent, and three lessons followed. First, a constant
+answer, ``fungi'', scored 63 per cent on trophic guild, so a baseline has to
+be written before any score is read. Second, when asked about traits that no
+source documents, the service alone gave a body size for 14 of 30
+species, while the trait pipeline gave none for all 60 such questions. Third,
+the losses sat in search, in the choice of answer and in the rules that turn
+text into a value, where a better model would not have recovered them.
+
+The service, public at \url{https://kybele-ai.eu}, makes reliability claims
+for Collembola only, and the deliverable behind these figures is still a
+draft.
+
+\section{Keeping up, and concerns}
+
+How fast findings about these systems age has itself been measured. A re-test
+of 50 widely cited results about language models found that nearly half had
+expired by September 2026, on average about sixteen months after publication
+\parencite{queen2026shelflife}. What lasted concerned judgement more than
+capability, which suggests where learning time is best spent. Tools and
+model names change within months and can be looked up,
+whereas the ways these systems fail last for years. Data standards,
+provenance and reproducibility last for decades, and ecological expertise
+lasts a career.
+
+The concerns deserve the same attention. For \textcite{mishra2026notready},
+ecology is not ready for AI yet: records contain false absences, databases
+are taxonomically biased, and a model can score well while missing the
+process. Unpublished data sent to a hosted model has, in addition, left the
+institution.
+
+\section{Jagged intelligence, and intelligence as a commodity}
+
+Two ideas give the year its shape. The first is \term{jagged intelligence},
+a name for abilities that are profoundly uneven: excellent on some problems,
+and failing by surprise on similar ones. In a person one skill predicts the
+next, but in a model it does not \parencite{mitchell2026jagged}. KYBELE met
+the same edge, since the reader that found a body length in 83 per cent of
+cases found a habitat in only 44 \parencite{ninidakis2026d103}.
+
+The second idea is intelligence as a commodity. Mohammed AlQuraishi separates
+superintelligence from commoditised intelligence, by which he means tasks
+that need a reasonable mind, not the best one, and that are now available by
+the thousand. Yet the experimental sciences, he says, are ``bottlenecked by
+things that have nothing to do with cognition''
+\parencite{evans2026alquraishi}. For biodiversity those things are specimens,
+field records, names, and the people who can check them.
+
+\section{Craft and meaning}
+
+In November 2026 Christopher Kempes and David Krakauer, of the Santa Fe
+Institute, asked what is left for scientists if machines solve problems
+faster than people can. They take three cases in which a machine overtook
+people long ago: chess and Go, the marathon and the mechanical watch
+\parencite{kempes2026superintelligence}.
+
+\begin{quote}
+The pattern discernible across these three examples is a transition from the
+belief that utility is the unique metric of progress to the deeper
+understanding that what we care about is craft and meaning. The utility of the
+activity might have been an original focus, but people came to realize that
+what they more profoundly cared about was the craft, style, and meaning of the
+activity. And mastering the activity was measured against the tradition in
+which one was practicing. And from this constellation of craft, style, and
+meaning derives the very practical principles of curiosity, search, and
+abduction, from which truly novel discovery derives.
+\end{quote}
+
+\noindent Their essay ends:
+
+\begin{quote}
+Whether the AI we have is all we get, or whether we come to inhabit a
+post-singularity world, there will be much to do. Thinkers of all types are
+needed now more than ever. At the very least, an individual must make meaning
+from new machine assisted discoveries: It is one thing to discover a new
+behavioral or pharmacological intervention, and altogether another challenge
+to verify, test for safety, educate, and diffuse the discovery into a complex
+society. It is of even greater importance to discuss, contextualize, and
+philosophize new discoveries, all activities without end. Perhaps we are back
+to the Greek ideal of eudaimonia---living among gods while living meaningful
+lives. The marathoner does not stop running because the car is faster, she
+runs because the running was always the point.
+\end{quote}
+
+\printbibliography
+
+\end{document}

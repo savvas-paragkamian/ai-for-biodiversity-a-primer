@@ -8,11 +8,11 @@
 \input{../common/preamble}
 
 \title[AI in Practice 0]{AI in Practice, or: How I Learned to Stop Worrying and Love the Agent}
-\subtitle{A toolbox and worked examples for biodiversity researchers, from the book \emph{AI for Biodiversity: A Primer}\\[0.6em] 0. Setting up: the tools, Git, and driving a harness}
+\subtitle{A toolbox and worked examples for biodiversity researchers\\[0.6em] 0. Setting up: the tools, Git, and driving a harness}
 \author{Savvas Paragkamian}
 \institute{Hellenic Centre for Marine Research \\ KYBELE and ELIXIR-GR}
 \date{HCMR workshop, November 2026}
-\hypersetup{pdftitle={AI for Biodiversity: A Primer, deck 0},pdfauthor={Savvas Paragkamian}}
+\hypersetup{pdftitle={AI in Practice, deck 0},pdfauthor={Savvas Paragkamian}}
 
 \begin{document}
 
@@ -40,7 +40,7 @@
 \begin{frame}{Three layers, and what sits in each}
   \begin{itemize}
     \item \textbf{The operating system and a terminal.} macOS and Linux as
-      they are. On Windows, the book's advice (Chapter 8) is a Linux
+      they are. On Windows, the advice here is a Linux
       environment inside Windows (WSL); the harnesses also run natively.
     \item \textbf{R}, for the exercises: base R is enough for the agent
       session; the testing exercise needs the \code{ellmer} package.
@@ -51,7 +51,7 @@
       Claude Code (hosted; needs a paid Anthropic plan) or Codex (needs a
       ChatGPT plan, or runs local models through Ollama).
   \end{itemize}
-  \source{Chapter 8, The Software Stack; workshop/README.md, ``What you need''.}
+  \source{workshop/README.md, ``What you need''.}
 \end{frame}
 
 \begin{frame}{The versions this workshop was prepared with}
@@ -67,9 +67,9 @@
     \bottomrule
   \end{tabularx}
   \medskip
-  Names and versions date within months; Appendix D of the book keeps the
+  Names and versions date within months; \code{workshop/SETUP.md} keeps the
   dated details, and each tool prints its own with \code{--version}.
-  \source{Versions read from the installed tools on the author's machine; licences from Appendix D.}
+  \source{Versions read from the installed tools on the author's machine; licences from the tools' repositories.}
 \end{frame}
 
 \section{Installing}
@@ -105,7 +105,7 @@ ollama ps                   # what is loaded, and with which CONTEXT
   \end{lstlisting}
   \begin{itemize}
     \item A 12B model at four bits needs about 8\,GB of memory; the context
-      adds more (Chapter 13). A laptop with 16\,GB runs it; 32\,GB runs it
+      adds more. A laptop with 16\,GB runs it; 32\,GB runs it
       comfortably.
     \item \code{ollama run MODEL} starts a chat; \code{/bye} leaves it.
   \end{itemize}
@@ -129,7 +129,7 @@ ollama ps                   # CONTEXT must show the new value
     \item A larger context needs more memory. Start at 32K; the vendor
       advises 64K for agents.
   \end{itemize}
-  \source{Chapter 8; Appendix D; docs.ollama.com/context-length (read 2 November 2026).}
+  \source{docs.ollama.com/context-length (read 2 November 2026).}
 \end{frame}
 
 \begin{frame}[fragile]{OpenCode}
@@ -167,7 +167,7 @@ cd ~/survey && opencode                            # start in the project
   \end{lstlisting}
   Two settings cause most local-agent failures: the harness must be told the
   model supports tools (\code{tool\_call}), and the context must be enlarged
-  on both sides (Chapter 8).
+  on both sides.
   \source{workshop/session/opencode.json, abridged; opencode.ai/docs/providers.}
 \end{frame}
 
@@ -205,7 +205,7 @@ codex --oss --local-provider ollama    # a local model through Ollama
       (\code{codex login --with-api-key}).
     \item The settings live in \code{\textasciitilde/.codex/config.toml};
       \code{codex doctor} checks the installation.
-    \item Codex was not used in the book's test runs; its commands here were
+    \item Codex was not used in the workshop's test runs; its commands here were
       read from its help and documentation.
   \end{itemize}
   \source{github.com/openai/codex and developers.openai.com/codex (read 2 November 2026); codex --help, version 0.162.1.}
@@ -215,11 +215,10 @@ codex --oss --local-provider ollama    # a local model through Ollama
 
 \begin{frame}{Why Git, before any agent starts}
   \begin{itemize}
-    \item Use Git for code, always; with agents it stops being optional
-      (Chapter 6).
+    \item Use Git for code, always; with agents it stops being optional.
     \item \textbf{Commit before} an agent starts: the commit is the checkpoint.
       Whatever happens next can be seen with \code{git diff} and undone with
-      \code{git restore} (Chapter 10).
+      \code{git restore}.
     \item \textbf{Read the diff after.} An agent's summary is a claim about
       its work; the diff is the evidence.
     \item Git protects only what is tracked and committed. Files an agent
@@ -228,7 +227,6 @@ codex --oss --local-provider ollama    # a local model through Ollama
       \code{git clean} or \code{git push --force}. Deny those in the
       harness configuration, as the workshop's settings do.
   \end{itemize}
-  \source{Chapter 6, Version control; Chapter 10, Step 1.}
 \end{frame}
 
 \begin{frame}[fragile]{The ten commands}
@@ -247,7 +245,7 @@ git remote add origin <url> && git push -u origin main   # a copy elsewhere
   \end{lstlisting}
   A \code{.gitignore} file lists what Git should not track: large data,
   build products, secrets. Never commit a key or a token.
-  \source{Pro Git, chapter 2 (git-scm.com/book, free); Chapter 15 on credentials.}
+  \source{Pro Git, chapter 2 (git-scm.com/book, free).}
 \end{frame}
 
 \begin{frame}[fragile]{Reading a diff after a session}
@@ -266,7 +264,6 @@ git restore .                     # back to the checkpoint if it is beyond repai
     \item Commit the parts you accept, with a message that says what the
       agent did and what you checked.
   \end{itemize}
-  \source{Chapter 10, Steps 4 to 6; Chapter 7, the six checks.}
 \end{frame}
 
 \section{Driving a harness}
@@ -307,13 +304,12 @@ git restore .                     # back to the checkpoint if it is beyond repai
       supported \parencite{anthropic2025sandboxing}.
     \item \code{Esc} interrupts; \code{/rewind} rolls code and conversation
       back to a checkpoint; \code{/resume} reopens an earlier session.
-    \item \code{claude --permission-mode plan} starts read-only, as Chapter 10
-      does; \code{claude -p "prompt"} runs once and prints; \code{claude -c}
+    \item \code{claude --permission-mode plan} starts read-only, as the first
+      exercise does; \code{claude -p "prompt"} runs once and prints; \code{claude -c}
       continues the last session.
     \item \code{/memory} lists the rules files and opens the auto-memory
       folder: one Markdown note per file and an index loaded every session.
-      Switch auto memory off there if notes should not stay on the machine
-      (Chapter 7).
+      Switch auto memory off there if notes should not stay on the machine.
   \end{itemize}
   \source{code.claude.com/docs/en/commands, /interactive-mode (read 2 November 2026) and /memory (read 4 November 2026).}
 \end{frame}
@@ -323,7 +319,7 @@ git restore .                     # back to the checkpoint if it is beyond repai
     \item \code{/models} picks the model; the list comes from the providers
       in \code{opencode.json} and \code{/connect}.
     \item \code{Tab} switches between the Plan agent, which proposes without
-      editing, and the Build agent, which edits (Chapter 10, Step 3).
+      editing, and the Build agent, which edits.
     \item \code{Ctrl+T} cycles the model's variant, the provider's reasoning
       effort; \code{opencode run --variant high} sets it for one run.
     \item \code{Ctrl+X} then \code{S} opens the status view; \code{opencode
@@ -359,20 +355,19 @@ git restore .                     # back to the checkpoint if it is beyond repai
 \begin{frame}{Tokens, context and usage: what to watch}
   \begin{itemize}
     \item A token is about four characters, three quarters of a word. A
-      200-line R script is one to two thousand tokens (Chapter 7).
+      200-line R script is one to two thousand tokens.
     \item An agent re-sends the whole session at every step: the rules file,
       every file it read, every earlier turn. Prompts run to tens of
-      thousands of tokens (Chapter 13).
+      thousands of tokens.
     \item When the window fills, old context is cut and the agent forgets.
       Watch \code{/context}, \code{/status} or the status view; compact or
       start a new session at a natural break.
     \item Hosted plans meter usage in windows; the harness shows where you
-      stand (\code{/usage}, \code{/status}). The figures of the day are in
-      Appendix D.
+      stand (\code{/usage}, \code{/status}). The figures change; check the
+      vendor's page.
     \item Local models have no meter. The cost is time: the wait before the
-      first token grows with the prompt (Chapter 13).
+      first token grows with the prompt.
   \end{itemize}
-  \source{Chapters 7 and 13; Appendix D.}
 \end{frame}
 
 \begin{frame}[fragile]{Running an agent without a conversation}
@@ -383,20 +378,20 @@ codex exec "Describe data/raw/occurrences.csv" -o logs/describe.md
   \end{lstlisting}
   \begin{itemize}
     \item One prompt in, text out: the shape of a script step, and of the
-      weekly review's assistant layer (Chapter 11).
+      weekly review's assistant layer.
     \item The permissions still apply. Keep the deny rules, and never use a
       ``skip permissions'' flag outside a container with no network: least
       privilege, the first of the Singapore Consensus principles for agents
       \parencite{casper2026singapore}.
     \item Save the output under \code{logs/} with the date, the model and the
-      prompt: that is the provenance record of Chapter 9.
+      prompt: that is the provenance record a reproducible analysis needs.
   \end{itemize}
-  \source{The three tools' help, 2 November 2026; Chapters 9, 11 and 15.}
+  \source{The three tools' help, 2 November 2026.}
 \end{frame}
 
 \begin{frame}{Fencing the agent in: where each control sits}
   \fig[0.6\textheight]{ch15-fences}
-  \source{Figure from Chapter 15 of the book. Permission prompts, the rules
+  \source{Permission prompts, the rules
   file, the harness configuration, the sandbox, a container, and a cut
   network: each has an honest limit.}
 \end{frame}
@@ -422,7 +417,6 @@ opencode                                 # reads AGENTS.md and opencode.json
     \item If a command is refused: that is the configuration working. Read
       the rule before widening it.
   \end{itemize}
-  \source{Chapter 10, Steps 1 to 3; Chapter 8, the two settings.}
 \end{frame}
 
 \begin{frame}{Takeaways}

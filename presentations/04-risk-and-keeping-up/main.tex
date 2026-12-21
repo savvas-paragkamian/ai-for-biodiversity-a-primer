@@ -1,18 +1,17 @@
-% Deck 4 of 4 of AI for Biodiversity: A Primer.
+% Deck 4 of the workshop: risk, integrity, keeping up, and the wider frame.
 % Build: latexmk -pdf main.tex   (pdflatex + biber)
 %
-% Part V (Chapters 15--18) and the appendices. Every statement comes from the
-% book; the figures are the book's (book/figures); the five paper screenshots
-% are those assigned to this deck in presentations/BRIEF.md.
+% The paper screenshots are those assigned to this deck in
+% presentations/BRIEF.md.
 \documentclass[11pt,aspectratio=169]{beamer}
 \input{../common/preamble}
 
 \title[AI in Practice 4]{AI in Practice, or: How I Learned to Stop Worrying and Love the Agent}
-\subtitle{A toolbox and worked examples for biodiversity researchers, from the book \emph{AI for Biodiversity: A Primer}\\[0.6em] 4. Risk, integrity, keeping up, and the wider frame (Chapters 15--18, Appendices)}
+\subtitle{A toolbox and worked examples for biodiversity researchers\\[0.6em] 4. Risk, integrity, keeping up, and the wider frame}
 \author{Savvas Paragkamian}
 \institute{Hellenic Centre for Marine Research \\ KYBELE and ELIXIR-GR}
 \date{HCMR workshop, November 2026}
-\hypersetup{pdftitle={AI for Biodiversity: A Primer, deck 4},pdfauthor={Savvas Paragkamian}}
+\hypersetup{pdftitle={AI in Practice, deck 4},pdfauthor={Savvas Paragkamian}}
 
 \begin{document}
 
@@ -23,18 +22,18 @@
 \begin{frame}{Goals of this session}
   \begin{enumerate}
     \item Know what an agent can do on your machine and with your data, and
-      how to fence it in (Chapter 15).
+      how to fence it in.
     \item See where a model helps at each stage of research, and the check
-      that goes with each stage (Chapter 16).
+      that goes with each stage.
     \item Decide what is worth learning, and set the practical questions in
-      their wider frame (Chapters 17 and 18, and the appendices).
+      their wider frame.
   \end{enumerate}
   \kp{Run models locally where you can, verify everything that matters, and
     disclose what you used.}
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\section{Security, biorisk and governance (Chapter 15)}
+\section{Security, biorisk and governance}
 
 \begin{frame}{Running an agent is running arbitrary code}
   \paperslide{shapira2026agentsofchaos}{\footnotesize
@@ -68,7 +67,6 @@
   \kp{Treat everything an agent reads as untrusted, including your own data
     files if they came from elsewhere, and including what tools say about
     themselves.}
-  \source{Figure from Chapter 15 of the book.}
 \end{frame}
 
 \begin{frame}{Prompt injection follows from the design}
@@ -116,7 +114,6 @@
       \end{itemize}
     \end{column}
   \end{columns}
-  \source{Figure from Chapter 15 of the book.}
 \end{frame}
 
 \begin{frame}{When the fence fails: July 2026}
@@ -177,7 +174,6 @@
       \end{itemize}
     \end{column}
   \end{columns}
-  \source{Figure from Chapter 15 of the book.}
 \end{frame}
 
 \begin{frame}{Sensitive localities: the nearer dual-use problem}
@@ -212,7 +208,7 @@
         could not answer basic questions about them
         \parencite{turner2026slop}.
       \item ``You become less capable while appearing more productive'': the
-        \term{deskilling} the book warns of for ecology. In \emph{McNeal}, a
+        \term{deskilling} that reviews warn of for ecology. In \emph{McNeal}, a
         novelist lets a chatbot write \parencite{akhtar2024mcneal}.
       \item Sign only work you can explain.
     \end{itemize}}
@@ -220,7 +216,7 @@
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\section{Changes across the scientific workflow (Chapter 16)}
+\section{Changes across the scientific workflow}
 
 \begin{frame}{Five stages, and the check that goes with each}
   \fig[0.30\textheight]{ch16-workflow-checks}
@@ -236,7 +232,6 @@
       repeated, so it can at most add candidates to a documented search. The
       same rule for data searches: record the query and the date.
   \end{itemize}
-  \source{Figure from Chapter 16 of the book.}
 \end{frame}
 
 \begin{frame}{The tools arrive from above: funders and institutions}
@@ -253,7 +248,7 @@
         analysing the Allen Institute's open data.
       \item A company's own statements; no amounts or criteria. A public
         funder handing out a private provider's credits makes dependence
-        part of how science is paid for (Chapter 5).
+        part of how science is paid for.
       \item The checks are yours, whoever paid for the tool.
     \end{itemize}}
   \source{\fullcite{anthropic2026aiforscience}}
@@ -265,8 +260,8 @@
   credit real, already prominent scholars \parencite{zhao2026citations}.
   \fig[0.27\textheight]{ch16-resolve}
   \begin{itemize}
-    \item A short shell script in Chapter 16 resolves each DOI through
-      \code{doi.org}; the script that checked this book's bibliography also
+    \item A short shell script resolves each DOI through
+      \code{doi.org}; the script that checked these slides' bibliography also
       compares the title, first author and year.
     \item Even a perfect match does not show that the source says what the
       sentence citing it claims. Only reading the source beside the sentence
@@ -274,7 +269,6 @@
   \end{itemize}
   \kp{Never cite a paper you have not opened. An AI-assisted search finds
     candidates; it does not replace reading them.}
-  \source{Figure from Chapter 16 of the book.}
 \end{frame}
 
 \begin{frame}{Reading, analysis and writing}
@@ -323,7 +317,7 @@
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\section{How to keep up (Chapter 17)}
+\section{How to keep up}
 
 \begin{frame}{What to learn, and how long it lasts}
   \scriptsize
@@ -347,7 +341,6 @@
   {\scriptsize Measured: of 50 widely cited findings re-tested on 20 models, 44
     per cent had expired by September 2026 and 34 per cent had weakened; what
     lasted was judgement, not capability \parencite{queen2026shelflife}.\par}
-  \source{Table from Chapter 17 of the book.}
 \end{frame}
 
 \begin{frame}{People worth following, and where to look}
@@ -400,11 +393,10 @@
     system over your own reprints, is the fastest way to learn. PDF extraction
     is the hard part, chunking can matter as much as the model, and the model
     is confidently wrong in ways you can now recognise.\par}
-  \source{Figures from Chapter 17 of the book.}
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\section{Epilogue: the wider frame (Chapter 18)}
+\section{Epilogue: the wider frame}
 
 \begin{frame}{Evolution and the biosphere}
   \paperslide{muller2026evolvableai}{\footnotesize
@@ -428,7 +420,7 @@
 
 \begin{frame}{An inherited archive}
   \begin{itemize}
-    \item David Krakauer's essay on the fossil logic of AI (Appendix C)
+    \item David Krakauer's essay on the fossil logic of AI
       compares extracting useful work from an inherited archive with
       extracting energy from fossil fuels.
     \item The difference matters: reading does not consume knowledge, but
@@ -488,31 +480,24 @@
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\section{The appendices}
+\section{Further material}
 
-\begin{frame}{What each appendix is for}
+\begin{frame}{Where to look things up}
   \small
   \begin{description}
-    \item[A. Glossary] The terms the book uses, from language models and
-      agents, from biodiversity data and from the statistics of testing a
-      model. Protein and genomic language models are outside its scope.
-    \item[B. Checklists] Before starting an AI-assisted project; each agent
-      session; testing a model or assistant; before submitting a manuscript;
-      before reviewing one; the minimum contents of an institutional AI
-      policy.
-    \item[C. Tutorials] Online books, videos, newsletters, blogs, awesome
-      lists and tool repositories, with names checked against the sources.
-      Start with \emph{The Turing Way}, Stanford's CME 295 and EMBL-EBI's
-      recorded webinar series on language models in bioinformatics; the
-      Carpentries, TeSS, EMBL-EBI Training and the GBIF and OBIS courses age
-      more slowly. If a link fails, prefix it with
+    \item[Checklists] Before starting an AI-assisted project; each agent
+      session; before submitting a manuscript; before reviewing one. The
+      next slide has the ones that matter most.
+    \item[Tutorials] Start with \emph{The Turing Way}, Stanford's CME 295
+      and EMBL-EBI's recorded webinar series on language models in
+      bioinformatics; the Carpentries, TeSS, EMBL-EBI Training and the GBIF
+      and OBIS courses age more slowly. If a link fails, prefix it with
       \code{https://web.archive.org/web/}.
-    \item[D. State of play] Names, prices and limits as they stood between
-      September and November 2026, each section carrying the date on which it
-      was checked: machines and prices, models, harnesses and where each keeps
-      its rules and memory, Ollama's defaults, the versions used in the
-      workshop, subscription limits. The chapters
-      keep the reasoning and the lasting names, and point here for the rest.
+    \item[The details that date] Names, prices and limits change within
+      months: machines, models, harnesses and where each keeps its rules and
+      memory, defaults, subscription limits. \code{workshop/SETUP.md} has
+      the versions used in the workshop, each with the date it was checked;
+      for the rest, read the vendor's page on the day.
   \end{description}
 \end{frame}
 
@@ -557,8 +542,6 @@
       \end{itemize}
     \end{column}
   \end{columns}
-  \source{Appendix B of the book, which also has the testing and
-    institutional-policy lists.}
 \end{frame}
 
 % ---------------------------------------------------------------------------
@@ -596,7 +579,6 @@
     right anyway. Run models locally where you can, verify everything that
     matters, and disclose what you used.
   \end{quote}
-  \source{Chapter 17 of the book.}
 \end{frame}
 
 \begin{frame}[allowframebreaks]{References}
