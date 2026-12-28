@@ -39,7 +39,7 @@ author's own project's drafts, and the text says so.
 
 ## Contents
 
-About 48,300 words, 174 pages (21 December 2026).
+About 48,300 words, 175 pages (28 December 2026).
 
 | Part | Chapters |
 |---|---|
@@ -87,7 +87,7 @@ instead, change `\DeclareGraphicsExtensions{.png}` in `preamble.tex` to
 ```
 main.tex          parts and chapter includes
 preamble.tex      packages, formatting, biblatex setup
-references.bib    322 entries, grouped by theme
+references.bib    325 entries, grouped by theme
 figures/          46 diagrams: style.tex, tikz/ sources, pdf/ png/ svg/ outputs,
                   README.md with the style rules and an index
 chapters/
@@ -106,11 +106,11 @@ chapters/
 Assembled from the `.bib`, `.ris` and `.bibtex` files in `../../literature/`,
 plus entries taken from the PDFs there.
 
-Verified on 21 December 2026: all 164 DOIs resolve through Crossref (or
+Verified on 28 December 2026: all 165 DOIs resolve through Crossref (or
 DataCite) and all 74 arXiv IDs through the arXiv API, with title, first author
 and year matching in every case but one, `thomer2012fieldnotebooks`, whose
 entry follows the PDF's author order where Crossref lists a different first
-author. The remaining 84 entries are reports, books, blog posts and web pages
+author. The remaining 86 entries are reports, books, blog posts and web pages
 with no such identifier, checked by hand. Every entry
 is cited at least once, and every citation has a row in the claim audit
 (`../CLAIM_AUDIT_2026-10/`) giving the passage that supports it.
@@ -358,6 +358,22 @@ for the task-only diff, checks and remaining link limitations.
   Appendix C lists Stanford's CS 329Z, *Engineering AI Agents*. Decks 1, 2
   and 4 show five of the papers' first pages. Provenance points for the
   author are in Open work in `../AGENTS.md`.
+- On 28 December 2026 the essay in `../tutorial/` was revised and renamed
+  *AI in Biodiversity Literature*. Three things reached this folder. The
+  Quanta and Nautilus entries (`evans2026alquraishi`,
+  `kempes2026superintelligence`) now carry the URLs of the live pages. A new
+  entry, `kearney2026bhl`, is the Biodiversity Heritage Library's own post
+  on its first year without the Smithsonian Institution; Chapter 5's
+  Infrastructure section cites it in two sentences after Dearborn's talk.
+  Later the same day two more entries followed, both read in full:
+  `tarkowski2026morethancode` (Open Future's policy brief on Europe's
+  digital commons), cited in one sentence after the library's case, and
+  `bollacker2010darkage` (*American Scientist*, on the digital dark age),
+  added as a second source to the sentence on proprietary formats.
+  The build is the first on the TeX packages installed on 22 December 2026:
+  the auxiliary files of 21 December made the first run fail and removed
+  `main.pdf`, which was rebuilt (175 pages). Run `latexmk -c` before
+  building a document whose `.aux` is older than 22 December.
 
 ## Conventions
 

@@ -128,16 +128,20 @@ run; listings are printed whole or from the files on disk.
 
 ## The essay (`essay.tex`)
 
-*AI in Biodiversity: A Recap of 2026*, written on 20 December 2026 from the
+*AI in Biodiversity Literature* (until 28 December 2026 *AI in Biodiversity:
+A Recap of 2026*), written on 20 December 2026 from the
 note of that date in `../NOTES.md`, as the companion text to deck 5
-(`../presentations/05-kybele`). Six pages, about 1,995 words before the
-reference list (the limit asked for was 2,000), 15 references, in the third
-person. Its prose was revised on 21 December 2026 against `../WRITING_STYLE.md`:
+(`../presentations/05-kybele`). Six pages, in the third person. Until
+28 December 2026 it had about 1,995 words before the reference list (the
+limit asked for was 2,000) and 15 references; the revision of that date,
+described below, takes it past both, and the author accepted that the same
+day. Its prose was revised on 21 December 2026 against `../WRITING_STYLE.md`:
 short sentences were joined into connected paragraphs (mean sentence length
 from about 16 to about 21 words, none over 35 outside the quotations). It
 stands on its own, like the tutorial. It borrows the layout of the project's deliverables in a simpler
 form: the six logos (read from `../presentations/05-kybele/figures/`), the
-service line, a title row and an executive summary. By the author's
+service line and a title row. It also had an executive summary until
+28 December 2026, when the author had it removed. By the author's
 instruction of 21 December 2026 the "Document info" block was removed: the
 author table, and the lines saying that it is an essay and not a contractual
 deliverable, a draft written with AI agents, and that the author is a member
@@ -155,8 +159,8 @@ on; the triad of data, algorithms and hardware; KYBELE;
 keeping up, and concerns; jagged intelligence and intelligence as a
 commodity (Mitchell, and AlQuraishi in the Quanta interview), added at the
 author's request on 21 December 2026 as the essay's closing ideas; craft and
-meaning, which ends on the two passages from Kempes and Krakauer that the
-note asks for.
+meaning, which ended on the two passages from Kempes and Krakauer that the
+note asks for (the first was removed on 28 December 2026; see below).
 
 Build: `latexmk -pdf essay.tex`. Checks on 20 December 2026: zero build
 errors, no `biber` warnings, no banned words. The two passages from Kempes
@@ -168,6 +172,89 @@ to the Vernadsky translation (the 1926 monograph and its French edition of
 1929) and Vidal (the Sorbonne lectures, Teilhard's use of the word in 1925,
 Le Roy's lecture of 1926). The Vernadsky entry is dated 1938, the year of
 the text; the 1926 monograph itself is not in the folder and is not cited.
+
+### Revision of 28 December 2026
+
+Made at the author's request, from a reader's review of the PDF and the
+author's own notes.
+
+- **Title.** *AI in Biodiversity Literature*. The tutorial's three mentions
+  and deck 5's one were changed with it.
+- **Reference notes.** The `note` fields of `../book/references.bib` record
+  how an entry was verified, and were printing here. `essay.tex` now holds a
+  `\DeclareSourcemap` that drops every note unless its key is listed, and
+  replaces five with the part a reader needs (for D10.3, "Version 4 of the
+  draft, 1 October 2026, before review"). A newly cited entry's note stays
+  out of print until it is added there. The same map sets the two arXiv
+  preprints as `@misc`, so that no bare "In:" is printed. The notes are
+  unchanged in the shared file; the book, the tutorial and the decks still
+  print them.
+- **URLs.** The Quanta and Nautilus entries carry the addresses of the live
+  pages, opened on 28 December 2026, with title and date matching.
+- **Opening.** After the Vernadsky paragraphs, a paragraph on the
+  Biodiversity Heritage Library's first year without the Smithsonian
+  Institution (`kearney2026bhl`, the library's own blog post, saved in
+  `../../literature/`). The library's page "The Future of BHL", read the
+  same day, says a fiscal sponsor (CLIR) was in place from August 2025, so
+  the text does not say the library had no administrative home on 1 January.
+- **The EMBL AI Librarian** (`sigillo2026embllibrarian`) is in the KYBELE
+  section, beside the literature services. The sentence rests on the
+  abstract of version 2, which is in `../../literature/` since 22 December.
+- **Patterns removed:** sentences that closed a paragraph on a maxim, the
+  months-years-decades-career ladder, "did not X; it Y" contrasts, counted
+  lists ("three examples", "three lessons", "two ideas") and signposts. The
+  executive summary now gives the finding instead of listing the sections.
+- **Content.** AlphaFold is presented as the earlier case, from 2020, and as
+  a machine-learning system, not as a language model of 2026. "Close to a
+  century" (a photo caption in the Quanta piece) became "for generations"
+  (its body text says "multigenerational"). "338 taxa" was dropped, because
+  no report says how it relates to the 330 species of the trait pipeline.
+  Three figures were corrected against the sources: the citation audit
+  *estimated* about 147,000 references; the service gave a body size for 14
+  to 22 of 30 species, depending on the reader, where the text had 14; and
+  Le Roy's lecture of 1926 was published in 1928.
+- **Ending.** A closing paragraph after the two passages from Kempes and
+  Krakauer, in the team's voice and built only from M10.2 and the library's
+  post. It is a draft for the first author to replace with his own.
+- **Use of AI.** Two lines before the references. The author had the earlier
+  "Document info" block removed on 21 December; this is shorter and was
+  asked for with the review, and the co-authors have not seen it.
+
+- **First Kempes and Krakauer passage removed**, later the same day, at the
+  author's request. One sentence in the lead-in now paraphrases it (in each
+  of the three cases people came to care less about the usefulness of the
+  activity than about its craft and its meaning), so that "craft" in the
+  section title and in the closing paragraph still has something to refer
+  to. The passage that ends their essay stays.
+
+- **Register**, later still, at the author's request: plainer language,
+  fewer phrasal verbs, more nouns, fewer metaphors. The body was rewritten
+  ("examines" for "looks back at", "depends on existing literature
+  services" for "stands on a layer", "measured this dependence" for "put a
+  number on"). Language model, agent, taxonomic treatment, trophic guild,
+  false absence and digital commons are explained at first use. The two
+  Vernadsky paragraphs changed in two phrases only. The phrasal verbs left
+  are inside quotations and in the heading "Keeping up".
+- **New ending**, asked for with the register. Two sources, both read in
+  full: Bollacker's "Avoiding a Digital Dark Age" (2010) and Open Future's
+  policy brief *More Than Code* (December 2026). The essay now ends on
+  three paragraphs: the judgement of KYBELE's taxonomists; the conditions
+  of preservation (medium, readability, and the support of the people who
+  maintain a commons); and Vernadsky's "I look forward with great
+  optimism", which is a text of 1945 quoted through Vidal, not read
+  directly.
+
+- **Executive summary removed**, last, at the author's request. The essay
+  now opens with the Vernadsky section, directly under the title block.
+
+Result: seven pages, 2,694 words by `texcount -sum` (1,937 before the
+revision, by the same count), 19 references. Checks on 28 December 2026: zero build errors, no
+`biber` warnings, no banned words, no sentence over 35 words outside the
+quotations; the 8-word matches are the block quotation, two quotations in
+quotation marks and the names of the three cases (chess and Go, the
+marathon and the mechanical watch). The line from Vernadsky quoted through
+Vidal matches Vidal's text. Every figure and quotation was compared with
+its source again; Tukey's, an image scan, was read on page 64.
 
 ## Licence
 

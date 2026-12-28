@@ -1,5 +1,6 @@
 % ===========================================================================
-% AI in Biodiversity: A Recap of 2026
+% AI in Biodiversity Literature
+% (until 28 December 2026: AI in Biodiversity: A Recap of 2026)
 % A companion essay to the KYBELE presentation (presentations/05-kybele),
 % written from the note of 20 December 2026 in NOTES.md. It borrows the
 % layout of the project's deliverables in a simpler form. It is not a
@@ -13,7 +14,67 @@
 \input{preamble}
 % The logos are the ones prepared for deck 5.
 \graphicspath{{figures/}{../presentations/05-kybele/figures/}}
-\hypersetup{pdftitle={AI in Biodiversity: A Recap of 2026},
+
+% --- reference notes ---------------------------------------------------------
+% The note fields of the shared bibliography record how each entry was
+% verified: where the copy came from, what the PDF lacks, who its authors are
+% to the book. The book's checks need them; a reader of this essay does not.
+% Here every note is dropped unless its key is listed in the first map, and a
+% few are replaced by the part a reader needs. A newly cited entry's note
+% therefore stays out of print until it is added here on purpose.
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    % kept as they are: plain bibliographic facts
+    \map{
+      \step[fieldsource=entrykey,
+        match=\regexp{\A(?!(vernadsky1938noosphere|elliott2025ichatbio)\Z)},
+        final]
+      \step[fieldset=note, null]
+    }
+    \map{
+      \step[fieldsource=entrykey, match=\regexp{\Aninidakis2026d103\Z}, final]
+      \step[fieldset=note,
+        fieldvalue={Version 4 of the draft, 1 October 2026, before review}]
+    }
+    \map{
+      \step[fieldsource=entrykey, match=\regexp{\Aevans2026alquraishi\Z}, final]
+      \step[fieldset=note,
+        fieldvalue={Interview with Mohammed AlQuraishi, 14 December 2026}]
+    }
+    \map{
+      \step[fieldsource=entrykey, match=\regexp{\Akempes2026superintelligence\Z},
+        final]
+      \step[fieldset=note, fieldvalue={19 November 2026}]
+    }
+    \map{
+      \step[fieldsource=entrykey, match=\regexp{\Aqueen2026shelflife\Z}, final]
+      \step[fieldset=note, fieldvalue={Published 2 November 2026}]
+    }
+    \map{
+      \step[fieldsource=entrykey, match=\regexp{\Akearney2026bhl\Z}, final]
+      \step[fieldset=note, fieldvalue={Blog post, 23 November 2026}]
+    }
+    \map{
+      \step[fieldsource=entrykey, match=\regexp{\Atarkowski2026morethancode\Z},
+        final]
+      \step[fieldset=note, fieldvalue={10 December 2026}]
+    }
+    \map{
+      \step[fieldsource=entrykey, match=\regexp{\Asigillo2026embllibrarian\Z},
+        final]
+      \step[fieldset=note, fieldvalue={Version 2, 18 December 2026}]
+    }
+    % arXiv preprints are @article in the shared file; with no journal the
+    % style prints a bare "In:" before the identifier. Here they are @misc.
+    \map{
+      \step[fieldsource=entrykey,
+        match=\regexp{\A(sigillo2026embllibrarian|zhao2026citations)\Z}, final]
+      \step[typesource=article, typetarget=misc]
+    }
+  }
+}
+
+\hypersetup{pdftitle={AI in Biodiversity Literature},
   pdfauthor={Savvas Paragkamian, Stelios Ninidakis, Esteban Gaillac, Paola
     Costagliola, Bachir Balech, Dimitra Mavraki, Christos Arvanitidis, Matteo
     Montagna, Patrick Ruch}}
@@ -35,7 +96,7 @@
   KYBELE: Knowledge Yield from Biodiversity Literature through Large Language
   Model (LLM) Extraction\par}
   \bigskip
-  {\LARGE\bfseries AI in Biodiversity: A Recap of 2026\par}
+  {\LARGE\bfseries AI in Biodiversity Literature\par}
   \medskip
   {\small Savvas Paragkamian\textsuperscript{1}, Stelios
   Ninidakis\textsuperscript{1}, Esteban Gaillac\textsuperscript{2}, Paola
@@ -65,196 +126,224 @@ Essay & A companion to the KYBELE presentation & GR-HCMR & December 2026 \\
 \noindent Tier: Science\\
 Priority Area: Biodiversity, Food Security and Pathogens (BFSP)
 
-\section*{Executive Summary}
-
-A hundred years after Vernadsky's \emph{The Biosphere} and the first use of
-the word noosphere, language models and agents reached every stage of
-scientific work. This essay looks back at 2026 for biodiversity research. It
-shows how the work is changing, names the triad of data, algorithms and
-hardware behind the change, and describes what KYBELE built on the literature
-services and what its evaluation found. It then turns to keeping up, and
-closes on jagged intelligence, intelligence as a commodity, and craft and
-meaning.
-
 \section{A hundred years of the noosphere}
 
 In 1926 Vladimir Vernadsky published \emph{The Biosphere}, and the French
 edition that followed in 1929 brought the monograph international attention
 \parencite{vernadsky1938noosphere}. A second idea was born in the same years.
-Vernadsky lectured at the Sorbonne in 1922--1923. The discussions that
-followed led Pierre Teilhard de Chardin and Edouard Le Roy to propose a new
-layer growing out of the biosphere, a layer of thought that they called the
-\term{noosphere}. Teilhard first wrote the word in 1925, and Le Roy's lecture
-of 1926 put it into print \parencite{vidal2024noosphere}.
+Vernadsky had lectured at the Sorbonne in 1922--1923, and the discussions
+that followed led Pierre Teilhard de Chardin and Edouard Le Roy to propose a
+new layer that emerges from the biosphere. They called this layer of thought
+the \term{noosphere}: Teilhard first wrote the word in 1925, and Le Roy's
+lecture of 1926, published in 1928, was its first appearance in print
+\parencite{vidal2024noosphere}.
 
 Vernadsky gave the idea a material meaning. He called scientific thought a
-planetary phenomenon. Thought, in his account, acts on the Earth as a
-geological force, which it could do ``only in our time, when Homo sapiens has
-embraced the entire biosphere with his life and cultural work''
-\parencite{vernadsky1938noosphere}.
+planetary phenomenon, because thought, in his account, acts on the Earth as
+a geological force. It could do so, he wrote, ``only in our time, when Homo
+sapiens has embraced the entire biosphere with his life and cultural work''
+\parencite{vernadsky1938noosphere}. A century later, machines read and write
+the texts that record this thought.
 
-A century later, machines read and write the record that Vernadsky had in
-mind. This essay asks what that changed for the study of biodiversity in
-2026, and what it did not.
+The first day of 2026, however, showed the dependence of this record on
+institutions. On 1~January the Biodiversity Heritage Library, the world's
+largest open-access digital library of biodiversity literature, began its
+first year without the Smithsonian Institution, its supporter for nearly two
+decades. The library describes this change as the greatest challenge in its
+history. The commitment of its member institutions and partners, together
+with donations from supporters around the world, permitted the retention of
+its staff and the transfer of its servers to the Field Museum. More than 64
+million pages remain in free access \parencite{kearney2026bhl}.
+
+This essay examines 2026 with reference to both facts. Its two subjects are
+the present use of language models and agents on the biodiversity
+literature, and the conditions for the continued availability of that
+literature.
 
 \section{The same work, done differently}
 
-The work of a scientist has long had the same stages: gather data, calculate,
-find what has been written, and write it up. In 1962 John Tukey measured a
-trade-off on himself. Screening 36 values with pen, paper and slide rule took
-two or three times as long as a desk calculator, but it also taught him two
-or three times as much. He judged the computer indispensable for large,
-incomplete records, provided that a statistician could ``spot and follow up
-clues in the print-out'' \parencite{tukey1962future}. William Michener later
-wrote the workflow down as a data life cycle (plan, collect, assure,
-describe, preserve, discover, integrate, analyse), and noted that field data
-still arrive on hand-written sheets \parencite{michener2012ecoinformatics}.
+The work of a scientist has long consisted of the same stages: the
+collection of data, calculation, the search of the literature and the
+writing of results. In 1962 John Tukey reported a comparison from his own
+practice. The screening of 36 values with pen, paper and slide rule required
+two or three times the time of a calculation on a desk calculator. He also
+learned two or three times as much from it. He judged the computer indispensable for large,
+incomplete records, on condition that a statistician could ``spot and follow
+up clues in the print-out'' \parencite{tukey1962future}. William Michener and
+Matthew Jones later described this workflow as a data life cycle, from
+planning and collection to integration and analysis, and noted the continued
+use of hand-written sheets for field observations
+\parencite{michener2012ecoinformatics}.
 
-In 2026 language models, and the agents built on them, reached every one of
-those stages, and three examples show the range. AlphaFold is the clearest. How a protein folds was an open problem for close to a century, until
-the second version of AlphaFold was over 90 per cent accurate in 2020 and the
-problem was declared all but solved. The field did not end; it moved to
-harder problems instead \parencite{evans2026alquraishi}. The second example
-is a laboratory, AutoDNA, in which agents plan molecular-biology experiments
-and run more than twenty kinds of instrument, while people are limited to
-maintenance such as replenishing reagents \parencite{wu2026autodna}. The
-third, iChatBio, is built for biodiversity data. Its chat agent splits a
-request and hands the parts to expert agents, which reach data served by
-GBIF, iDigBio and OBIS. Each expert agent runs as a service of
-its own, so that others can add agents and an answer can be traced to its
-source \parencite{elliott2025ichatbio}.
+By 2026 language models and agents were in use at each of these stages. A
+language model is a program that produces text in response to a request. An
+agent is a language model with access to tools, such as a search service or
+a script, for the completion of a task \parencite{elliott2025ichatbio}. The
+clearest example of the effect of such programs on a scientific field is
+older, however, and concerns a program of a different kind. AlphaFold
+predicts the shape of a protein. Structural biologists had studied this
+problem for generations. In 2020 the second version of the program reached
+an accuracy of over 90 per cent, and the leaders of the field declared the
+problem all but solved. According to Mohammed AlQuraishi, a
+specialist in this problem for most of his career, structural biology then
+moved to more difficult problems, essentially beyond the capabilities of
+AlphaFold \parencite{evans2026alquraishi}.
 
-Tukey's condition applies to each of these uses. A model asked for references
-from memory can invent them, and one audit found about 147,000 references to
-papers that do not exist in 2025 alone \parencite{zhao2026citations}. In the
-same way, code that runs is not yet code that is right. The clerical work
-moves to the machine, but the clues in the print-out still need a person.
+Agents are the more recent development. In the AutoDNA laboratory, agents
+plan experiments in molecular biology and operate more than twenty types of
+instrument, and human work is limited to maintenance, such as the supply of
+reagents \parencite{wu2026autodna}. For biodiversity data, iChatBio is an
+example. A general agent divides a request into parts and assigns each part
+to a specialised agent. These agents have access to data from GBIF, iDigBio,
+OBIS and the Biodiversity Heritage Library, among other providers. Each
+specialised agent is an independent program on the web. This design permits
+the addition of agents by other groups and the identification of the source
+of each answer \parencite{elliott2025ichatbio}.
+
+Tukey's condition applies to each of these uses: the verification of the
+output by a person with knowledge of the subject remains necessary. A
+language model can invent references, and one audit estimated about 147,000
+references to non-existent papers in four large collections of articles and
+preprints in 2025 alone \parencite{zhao2026citations}. The code of an agent
+requires the same verification, because a script without errors of execution
+can still produce an incorrect result.
 
 \section{The triad: data, algorithms, hardware}
 
-Three things met to make this possible. Hardware came first: graphics
-processors, built to draw triangles, are fast at what neural networks do,
-which is multiplying large matrices in parallel. The algorithm was the
-transformer of 2017, which such hardware can train in parallel, and the data
-came from pretraining on the accessible text of the internet.
+The combination of hardware, an algorithm and data made these systems
+possible. The hardware is the graphics processor, a chip designed for the
+display of images and suitable for the many simultaneous calculations of
+these models. The algorithm is the transformer of 2017, whose training is
+efficient on such chips. The data are the accessible text of the internet.
 
-For biodiversity the three are not equally within reach. Training a frontier
-model is beyond any university and the algorithms are published, but the data
-is different. Curated, standardised records with known provenance are the
-one of the three that the field owns, and they took decades of work by
-collectors, curators and data managers. This is why KYBELE's design puts the
-expertise in vocabularies, rules and tests, and treats the model as the part
-that can be replaced.
+For biodiversity research these three components are not equally
+accessible. The training of the largest models exceeds the resources of any
+university, and the algorithms are public. The data are a different case.
+Verified and standardised records of known origin are the only component
+that belongs to the field, and they are the result of decades of work by
+collectors, curators and data managers. For this reason the design of KYBELE
+places the expertise in lists of terms, rules and tests, and treats the
+language model as a replaceable component.
 
 \section{KYBELE}
 
 KYBELE is an ELIXIR Commissioned Service with partners in Greece, Switzerland
-and Italy. It built a system for extracting biodiversity knowledge from the
-scientific literature, with European springtails (Collembola) as the
-demonstrator \parencite{ninidakis2026d103}.
+and Italy. Its product is a system for the extraction of biodiversity
+knowledge from the scientific literature, with the European springtails
+(Collembola) as the first test case \parencite{ninidakis2026d103}.
 
-The system stands on a layer that existed before it. The SIB Literature
-Services (SIBiLS) index MEDLINE, PubMed Central and the taxonomic treatments
-that Plazi extracts \parencite{ninidakis2026d103}. Biodiversity PMC, their
-search engine for biodiversity, enriches each record with semantic metadata
-and serves a person through a web page and a program through its interfaces
-\parencite{pasche2026biodivpmc}. This layer is the baseline that agents build
-on, because a model answering from memory cannot show its source, whereas an
-agent that queries a curated index can. Its answer is then as good as what
-the index returns, and KYBELE's evaluation put a number on that dependence.
-Given the right document, a body length was read in 83 per cent of cases;
-with the service's own search, in 53 per cent \parencite{ninidakis2026d103}.
+The system depends on existing literature services. The SIB Literature
+Services (SIBiLS) provide an index of MEDLINE, of PubMed Central and of the
+taxonomic treatments, the published descriptions of species, that Plazi
+extracts from articles \parencite{ninidakis2026d103}. Biodiversity PMC is
+the search engine of these services for biodiversity. It adds information on
+meaning and topic to each record, and it is available to people through a
+web page and to programs through a programming interface
+\parencite{pasche2026biodivpmc}. Such services are the basis for agents. A
+language model without a search service answers from its memory and cannot
+indicate its source, whereas an agent with access to a maintained index can.
+The EMBL AI Librarian applies the same principle to Europe PMC: it has no
+index of its own, uses the existing search, and returns to an agent the
+evidence for an answer \parencite{sigillo2026embllibrarian}. The quality of
+an answer then depends on the result of the search, and the evaluation of
+KYBELE measured this dependence. With the correct document, the service
+extracted the body length in 83 per cent of cases; with its own search, in
+53 per cent \parencite{ninidakis2026d103}.
 
-The platform was the last step. Before it, the partners listed
-338 European springtail taxa that have a DNA barcode and collected their
-synonyms from the taxonomic backbones. They arranged trophic guilds as a
-vocabulary and added it to the annotation of the literature. Taxonomists then
-checked the extracted traits in three cycles, and each cycle changed the
-extraction rules, not individual records \parencite{balech2026m102}.
+The platform was the final stage of the work. The earlier stages were the
+compilation of a list of European springtails with a DNA barcode and the
+collection of their synonyms from three reference classifications, among
+them the Catalogue of Life. The partners also organised the trophic guilds
+of springtails, that is, their feeding groups, as a fixed list of terms, and
+used this list for the annotation of the literature. Taxonomists then
+verified the extracted traits in three cycles. Each cycle resulted in a
+correction of the rules of extraction, with an effect on every record
+\parencite{balech2026m102}.
 
-The problem that KYBELE addresses is an old one. The literature grows faster
-than anyone can read it, and catalogues that search titles and abstracts
-return much that is irrelevant and miss what matters
-\parencite{pasche2026biodivpmc}. To address this, KYBELE answers a question
-in three steps: it searches the three collections, reranks what it finds, and
-passes the best documents to one of two readers. BioBERT extracts a span of
-text, whereas a generative model writes a short answer, and a browser
-interface shows the passages behind each. A trait pipeline asked the service
-about 330 species and produced a table of trophic guild, body size and
-habitat, with direct and indirect evidence kept apart
+KYBELE addresses an old problem. The growth of the literature exceeds the
+reading capacity of any researcher, and catalogues with a search of titles
+and abstracts return many irrelevant articles and omit important ones
+\parencite{pasche2026biodivpmc}. KYBELE therefore searches the three
+collections, orders the results by relevance and gives the most relevant
+documents to one of two reading programs. The first, BioBERT, extracts the
+passage of text with the answer. The second, a language model, writes a
+short answer. A web page shows the passages in support of each answer. A
+separate program then questioned the service about each of 330 species with
+a DNA barcode. Its result was a table of trophic guild, body size and
+habitat, with a separation of direct and indirect evidence
 \parencite{ninidakis2026d103}.
 
-The evaluation is the part that other projects can reuse
-\parencite{ninidakis2026d103}. On 126 questions drawn from taxonomic
-treatments, the service answered 45 per cent correctly end to end and gave a
-wrong value for 11 per cent, and three lessons followed. First, a constant
-answer, ``fungi'', scored 63 per cent on trophic guild, so a baseline has to
-be written before any score is read. Second, when asked about traits that no
-source documents, the service alone gave a body size for 14 of 30
-species, while the trait pipeline gave none for all 60 such questions. Third,
-the losses sat in search, in the choice of answer and in the rules that turn
-text into a value, where a better model would not have recovered them.
+The evaluation is the part of the project with the greatest value for other
+projects \parencite{ninidakis2026d103}. For 126 questions from taxonomic treatments,
+the complete service, from search to answer, gave a correct answer in 45 per
+cent of cases and an incorrect value in 11 per cent. A first result concerns
+the interpretation of such a score. The constant answer ``fungi'' was correct
+for 63 per cent of the questions on trophic guild, because most springtails
+eat fungi. A score therefore has little meaning without the comparison with
+a simple answer of this kind. A second result concerns questions without a
+documented answer. For these, the service alone still gave a body size for
+14 to 22 of 30 species, according to the reading program, whereas the
+separate program returned no value in all 60 cases. A further result
+concerns the origin of the errors. Most of them occurred in the search, in
+the selection of the answer and in the rules for the conversion of text into
+a value, and a better language model would not have corrected them.
 
-The service, public at \url{https://kybele-ai.eu}, makes reliability claims
-for Collembola only, and the deliverable behind these figures is still a
-draft.
+The service is public at \url{https://kybele-ai.eu}. Its claims of
+reliability are limited to Collembola, and the deliverable with these
+figures is still a draft.
 
 \section{Keeping up, and concerns}
 
-How fast findings about these systems age has itself been measured. A re-test
-of 50 widely cited results about language models found that nearly half had
-expired by September 2026, on average about sixteen months after publication
-\parencite{queen2026shelflife}. What lasted concerned judgement more than
-capability, which suggests where learning time is best spent. Tools and
-model names change within months and can be looked up,
-whereas the ways these systems fail last for years. Data standards,
-provenance and reproducibility last for decades, and ecological expertise
-lasts a career.
+The period of validity of findings about these systems has itself been
+measured. A repetition of the tests behind 50 widely cited results on
+language models showed that nearly half were no longer valid by September
+2026, on average about sixteen months after publication. The results that
+remained valid mostly concerned preferences and judgement, for example the
+tendency of a model to answer in cases that require abstention
+\parencite{queen2026shelflife}. This result is a guide for the use of
+learning time. The names of tools and models change often and are available
+on demand. Data standards, the documentation of the origin of data, the
+reproducibility of analyses and the knowledge of organisms change slowly,
+and the time invested in them retains its value.
 
-The concerns deserve the same attention. For \textcite{mishra2026notready},
-ecology is not ready for AI yet: records contain false absences, databases
-are taxonomically biased, and a model can score well while missing the
-process. Unpublished data sent to a hosted model has, in addition, left the
-institution.
+The ecological record has its own weaknesses, and
+\textcite{mishra2026notready} concludes from them that ecology is not ready
+for AI yet. Records of species occurrence contain false absences, that is,
+absences due to incomplete observation. Databases represent some taxonomic
+groups much better than others, and a model can detect a pattern without an
+understanding of the process responsible for it. A practical concern is the
+control of data: unpublished data sent to a commercial model on external
+servers are no longer under the control of the institution.
 
 \section{Jagged intelligence, and intelligence as a commodity}
 
-Two ideas give the year its shape. The first is \term{jagged intelligence},
-a name for abilities that are profoundly uneven: excellent on some problems,
-and failing by surprise on similar ones. In a person one skill predicts the
-next, but in a model it does not \parencite{mitchell2026jagged}. KYBELE met
-the same edge, since the reader that found a body length in 83 per cent of
-cases found a habitat in only 44 \parencite{ninidakis2026d103}.
+\term{Jagged intelligence} is the term that Melanie Mitchell reports for the
+profoundly uneven abilities of language models: excellent performance on
+some problems and unexpected failure on similar ones. In a person, one skill
+is often a predictor of related skills, whereas in a model it is not
+\parencite{mitchell2026jagged}. The evaluation of KYBELE showed the same
+unevenness. The reading program with the correct body length in 83 per cent
+of cases gave the correct habitat in only 44 \parencite{ninidakis2026d103}.
 
-The second idea is intelligence as a commodity. Mohammed AlQuraishi separates
-superintelligence from commoditised intelligence, by which he means tasks
-that need a reasonable mind, not the best one, and that are now available by
-the thousand. Yet the experimental sciences, he says, are ``bottlenecked by
-things that have nothing to do with cognition''
-\parencite{evans2026alquraishi}. For biodiversity those things are specimens,
-field records, names, and the people who can check them.
+Intelligence as a commodity is a concept of Mohammed AlQuraishi. He
+distinguishes superintelligence from commoditised intelligence, that is, the
+capacity for cognitive tasks that require a reasonable degree of
+intelligence, now available in quantity through the coordination of many
+agents. He nevertheless expects the experimental sciences ``to be
+bottlenecked by things that have nothing to do with cognition''
+\parencite{evans2026alquraishi}. For biodiversity these limits are concrete:
+the collection of specimens, the recording of observations in the field and
+the verification of names by a taxonomist.
 
 \section{Craft and meaning}
 
 In November 2026 Christopher Kempes and David Krakauer, of the Santa Fe
-Institute, asked what is left for scientists if machines solve problems
-faster than people can. They take three cases in which a machine overtook
-people long ago: chess and Go, the marathon and the mechanical watch
-\parencite{kempes2026superintelligence}.
-
-\begin{quote}
-The pattern discernible across these three examples is a transition from the
-belief that utility is the unique metric of progress to the deeper
-understanding that what we care about is craft and meaning. The utility of the
-activity might have been an original focus, but people came to realize that
-what they more profoundly cared about was the craft, style, and meaning of the
-activity. And mastering the activity was measured against the tradition in
-which one was practicing. And from this constellation of craft, style, and
-meaning derives the very practical principles of curiosity, search, and
-abduction, from which truly novel discovery derives.
-\end{quote}
-
-\noindent Their essay ends:
+Institute, examined the role that remains for scientists when machines solve
+problems faster than people. Their examples are three activities in which
+machines surpassed people long ago: chess and Go, the marathon and the
+mechanical watch. In each example, according to the authors, the interest of
+people moved from the usefulness of the activity to its craft and its
+meaning \parencite{kempes2026superintelligence}. Their essay ends:
 
 \begin{quote}
 Whether the AI we have is all we get, or whether we come to inhabit a
@@ -269,6 +358,52 @@ to the Greek ideal of eudaimonia---living among gods while living meaningful
 lives. The marathoner does not stop running because the car is faster, she
 runs because the running was always the point.
 \end{quote}
+
+% The three closing paragraphs are a draft in the team's voice, built only
+% from the project's reports and the cited sources. The first author may
+% replace them with his own.
+\noindent The experience of KYBELE in 2026 agrees with this view. The
+contribution that no model provided to the project was the judgement of its
+taxonomists. Their verification of the extracted traits in three cycles
+produced a set of 56 examined cases, and this set served as the test for the
+next version of the extraction program \parencite{balech2026m102}. This work
+is slow, and its standard is a tradition of species description much older
+than the tools. In the terms of Kempes and Krakauer, it is a craft. The
+literature has the same origin. Naturalists wrote the pages that agents now
+read, libraries preserved and digitised them, and in 2026 the largest of
+these libraries remained in operation because of its members and supporters.
+
+The preservation of this record is not guaranteed. Kurt Bollacker described
+the risk known as a \term{digital dark age}: the loss of digital data and,
+with them, of the record necessary for the understanding of our time by
+later generations. In his analysis, preservation has two conditions, the
+survival of the storage medium and the continued ability to read and
+interpret the data. Both require regular copies and the conversion of files
+to new formats \parencite{bollacker2010darkage}. A policy brief of December
+2026 on Europe's digital commons, the digital resources under communal
+production and governance, adds a condition of a different kind: the support
+of people. Its authors place the value of these resources in the communities
+and institutions responsible for them as much as in the resources. They
+observe that AI extracts value from the commons and increases the cost of
+their maintenance. Their recommendations include public funding for
+curation, moderation and governance, and a contribution from the suppliers
+of commercial AI models to libraries, archives and open knowledge projects
+\parencite{tarkowski2026morethancode}.
+
+A project that uses the biodiversity literature with AI should therefore
+include curators and libraries in its plan, together with the computing. In
+1945 Vernadsky wrote of the transition to the noosphere: ``I look forward
+with great optimism'' \parencite[quoted by][]{vidal2024noosphere}. A century
+after \emph{The Biosphere}, the avoidance of a digital dark age is a
+condition for the fulfilment of this optimism. It depends on practical
+decisions: the funding of libraries, the support of curators and the
+preservation of the literature in a form readable by people and by machines.
+
+\medskip
+{\small\noindent\textit{Use of AI.} AI agents assisted in the drafting and
+revision of this text, and in the verification of its references, figures
+and quotations against the sources. The authors are responsible for its
+content.\par}
 
 \printbibliography
 

@@ -68,11 +68,11 @@ Before any reference goes in:
 
 Verification is scripted, not sampled. Run `python3 scripts/verify_bib.py`
 over the whole file after any change to the bibliography — it takes a few
-minutes and there is no acceptable reason to skip it. There are 322 entries:
-all 164 DOIs and all 74 arXiv IDs resolve, with title, first author and year
-compared (21 December 2026); one, `thomer2012fieldnotebooks`, reports a
+minutes and there is no acceptable reason to skip it. There are 325 entries:
+all 165 DOIs and all 74 arXiv IDs resolve, with title, first author and year
+compared (28 December 2026); one, `thomer2012fieldnotebooks`, reports a
 first-author mismatch by design, because the entry follows the PDF's author
-order (Thomer first) where Crossref lists Bloom first. The other 84 entries
+order (Thomer first) where Crossref lists Bloom first. The other 86 entries
 have neither identifier and were checked by hand. Grant DOIs (CORDIS, `10.3030/...`) carry their title in
 Crossref's `project` field; the script handles that. Each script in `scripts/`
 has a `--self-test` that plants errors; run it after changing a script.
@@ -196,6 +196,14 @@ cd book && latexmk -pdf main.tex
 
 Or by hand: `pdflatex` → `biber` → `pdflatex` → `pdflatex`.
 Clean with `latexmk -C`.
+
+**Stale auxiliary files (28 December 2026).** This machine's TeX packages
+were updated on 22 December 2026. A document whose `.aux` and `.bcf` are
+older than that fails on its first run with thousands of `cleveref` errors
+and a `biber` version error, and the failed run removes the PDF. It happened
+to `book/main.pdf` on 28 December; the book, the tutorial, the essay and
+deck 5 have been rebuilt since. Before building any other deck, copy its
+PDF aside and run `latexmk -c` (small c, which keeps the PDF), then build.
 
 The figures are built separately, and only when a source under
 `book/figures/tikz/` changes:
@@ -399,6 +407,28 @@ Settled by the author. Don't reopen them in reviews or suggestions.
   each folder is the author's call. When you revise a deck or the tutorial
   from a chapter, carry the content and its citations, not a pointer to the
   chapter.
+- **The essay's limits are lifted (author's decision, 28 December 2026).**
+  `tutorial/essay.tex` was held to 2,000 words and 15 references until the
+  revision of that date took it to about 2,340 words and 17 references
+  (about 2,260 once the first Kempes and Krakauer passage was removed, and
+  about 2,830 words and 19 references after the rewriting in the register
+  below and the new ending).
+  Asked whether the limits were still firm, the author answered "ok" to the
+  length and "ok more" to the references. Do not cut the essay back to
+  either figure; keep additions short all the same.
+- **The essay's register (author's instructions, 28 December 2026).** The
+  author found the essay's language "like jargon" and asked for fewer
+  phrasal verbs, more nouns and fewer metaphors. `tutorial/essay.tex` is
+  written that way: "examines" for "looks back at", "depends on existing
+  services" for "stands on a layer", "the verification of the output" for
+  "someone has to check the output"; technical terms are explained at
+  first use. This applies to the essay only. It departs from
+  `WRITING_STYLE.md`, which prefers concrete subjects and verbs; do not
+  carry it into the book, and do not turn the essay back.
+- **The essay's title (author's decision, 28 December 2026).** *AI in
+  Biodiversity Literature*, with no subtitle. Told that "A Recap of 2026"
+  had been dropped and would stay out unless asked for, the author answered
+  "ok". Do not restore it.
 - **Korbel quote, `05-ai-ready-data.tex` (author's decision, 10 November
   2026):** cited from the text the author supplied as Jan Korbel's own words
   from the Falling Walls Science Summit 2026. The original post is not in
@@ -470,6 +500,7 @@ first: propose, don't implement.
 | Authors of the essay; Arvanitidis's affiliation (21 December 2026) | Completed at the author's request. (The tutorial then got the same byline, at the author's request. With nine authors its first-person singular was removed: "I used", "on my behalf", "My first attempt", "I had started", "which I have not read", "how I would use it" and "in my view" became impersonal or "the first author's"; the tests are still described as run by an AI agent on the first author's behalf.) The essay carries a compact byline under its title, from a list the author supplied: Savvas Paragkamian, Stelios Ninidakis, Esteban Gaillac, Paola Costagliola, Bachir Balech, Dimitra Mavraki, Christos Arvanitidis, Matteo Montagna and Patrick Ruch, with five institutions as numbered affiliations, and the line "This work is based on the deliverables and discussions of the KYBELE team". Roles and ORCIDs were left out to keep it compact; the supplied spelling "Estaban" was set as Esteban, as in the reports. The supplied list gives Christos Arvanitidis as LifeWatch ERIC, where the catalogue's RO-Crate metadata gives HCMR; the essay, deck 5's team slide and the tutorial's team section now all say LifeWatch ERIC. About 1,995 words with the byline. **For the author:** nine people are now named as authors of a text drafted with AI agents from one person's notes, so they should see it before it circulates; Alexandre Flament, Julien Knafou and Luc Mottin are on the team lists but not in the byline | Agent; co-authors' agreement **author** |
 | Essay revised for flow against `WRITING_STYLE.md` (21 December 2026) | Completed at the author's request, who found too many short sentences. Sections 1 to 6 were rewritten as connected paragraphs: short sentences joined, transitions added where they state a real relation (but, whereas, in the same way, to address this, first/second/third), the subject carried from one paragraph to the next. Mean sentence length went from about 16 to about 21 words, with none over 35 outside the quotations; no banned words. To stay within 2,000 words, four things were cut and are substantive, not language edits: Vidal's reading of the noosphere as a major evolutionary transition; "the figures below are the project's own"; the finding that most wrong values came from the right document; and the executive summary was shortened. No claim or citation was added; 15 references; about 1,995 words with the byline | Agent |
 | The author's description at the head of the tutorial (21 December 2026) | Added as supplied, under the heading "Description", before "Three documents, one subject". It is the author's own text: do not reword it. **For the author:** it describes the training more widely than the tutorial now goes. It promises a closing session on security, integrity and keeping up, with articles and interviews from pioneers, and applications that include drafting text; the tutorial has prompt injection, the cautions on MCP servers, good practices, people and further reading, but no section on security and integrity as such, none on drafting text, and one interview (Quanta, with AlQuraishi) cited only in the essay and deck 5. **Answered by the author the same day:** the description covers the whole training, and the author will add the other presentations later. Leave the description and the tutorial's scope as they are; do not add sections to close the gap | Agent; the other presentations **author** |
+| Essay revised from a reader's review and renamed *AI in Biodiversity Literature* (28 December 2026) | Completed at the author's request, who supplied a review of the PDF and three instructions of his own (rename; open with Vernadsky and then the Biodiversity Heritage Library as the antithesis; add the EMBL AI Librarian). **Reference notes:** the working notes of `references.bib` were printing in the essay. They are unchanged in the shared file, as **Bibliography** requires; `essay.tex` now has a `\DeclareSourcemap` that drops every note unless its key is listed and replaces five with what a reader needs (D10.3 keeps "Version 4 of the draft, 1 October 2026, before review"). The book, the tutorial and the decks still print the notes. **Bibliography:** `evans2026alquraishi` and `kempes2026superintelligence` gained the URLs of the live pages (opened 28 December, title and date matched). New entry `kearney2026bhl`, the library's own blog post of 23 November 2026, saved as HTML in `../literature/` with a `.bib` beside it; to keep it from being an orphan it is cited in two sentences of `05-ai-ready-data.tex` (Infrastructure, after Dearborn), with a claim-audit row and the 20 later rows shifted by five lines. 323 entries, 85 without an identifier; `verify_bib.py` reports only `thomer2012fieldnotebooks`; no orphans. **Essay:** the patterns the review named were removed (maxims at paragraph ends, the months-to-career ladder, "did not X; it Y", counted lists, signposts); the executive summary gives the finding; AlphaFold is the earlier case and not a language model of 2026; "close to a century" became "for generations"; "338 taxa" was dropped; three figures were corrected against the sources (the citation audit is an estimate; 14 to 22 of 30 species, not 14; Le Roy's lecture printed in 1928); a closing paragraph in the team's voice follows the Kempes and Krakauer passages; a two-line "Use of AI" note precedes the references. Six pages, 17 references, 2,344 words by `texcount -sum` (1,937 before). (Later the same day the author had the first of the two Kempes and Krakauer passages removed. One sentence in the lead-in paraphrases it, so that "craft" in the section title and the closing paragraph keeps its referent; the passage that ends their essay stays. 2,261 words. Do not put the first passage back.) (Later still, the author asked for plainer language with fewer phrasal verbs, more nouns and fewer metaphors, and for two sources at the end "to avoid the dark age and fulfil the positive notion of Vernadsky". The body was rewritten in that register, with language model, agent, taxonomic treatment, trophic guild, false absence and digital commons explained at first use; the Vernadsky paragraphs were changed in two phrases only. New entries, both read in full: `bollacker2010darkage` (*American Scientist* 98(2), the JSTOR copy; its text layer is out of order, so it was read from the page images; the DOI is from Crossref's record, saved beside the PDF) and `tarkowski2026morethancode` (Open Future policy brief 11, 10 December 2026; URL from the live page, which links to the same file). The essay now ends on three paragraphs: KYBELE's taxonomists, the conditions of preservation (Bollacker; the brief), and Vernadsky's "I look forward with great optimism", a 1945 text quoted through Vidal. In the book, `05-ai-ready-data.tex` gained one sentence citing the brief and a second citation on the proprietary-formats sentence; two claim-audit rows, 20 rows shifted by four lines. 325 entries, 165 DOIs, 86 without an identifier. Seven pages, 19 references, 2,831 words.) (Last, the author had the executive summary removed altogether; the essay opens with the Vernadsky section. 2,694 words. Do not put a summary back.) The title was changed in the tutorial (three places) and deck 5 (one). Deck 5's AlphaFold frame got a short source line, because `\fullcite` with the new URL ran into the footer. The book is 175 pages; see **Build** for what the TeX update did. **For the author:** (1) Answered the same day: the essay may stay past the 2,000 words and 15 references kept until then (see **Decisions already made**). (2) BHL's page "The Future of BHL" (read, not saved) says CLIR was its fiscal sponsor from August 2025, so the text says the library began 2026 without the Smithsonian, not without an administrative home. (3) The closing paragraph and the "Use of AI" note are drafts; the note partly reverses the removal of 21 December, and the eight co-authors have not seen either. (4) `ninidakis2026d103` says 330 species and `balech2026m102` 338 taxa, and no report relates them; a clause from the author would let the 338 return. (5) Deck 5's AlphaFold frame still says "close to a century" for protein folding, from the Quanta caption, and "The field did not end. It moved to harder problems"; the book's Chapter 4 gives no duration. (6) `tutorial/tutorial.pdf` is the copy of 21 December and still names the essay by its old title; `book/main.bbl-SAVE-ERROR` is an empty file left by the failed build. (7) Not placed, in `../literature/` since 22 December: `250520Public_AI_WhitePaper.pdf`, `261210_More_Than_Code.pdf`, `Boris Cherny's Blog.pdf`; version 2 of the Sigillo preprint was read in its abstract and introduction only | Agent; closing paragraph, disclosure and the 338/330 clause **author** |
 | New files in `../literature/` | Check whenever you start: anything not in `references.bib` is a candidate. Read it in full before placing it | Agent |
 
 When you finish an item, update this table and `book/README.md` (Open issues)
